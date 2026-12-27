@@ -24,9 +24,9 @@ const Footer = () => {
               </a>
             </li>
             <li>
-              <a href="https://line.me/ti/p/~@kaew3699" target="_blank" rel="noopener noreferrer" className={contactRow}>
+              <a href="https://line.me/R/ti/p/@pkq8904c" target="_blank" rel="noopener noreferrer" className={contactRow}>
                 <img src={line} alt="" className="h-5 w-5" />
-                LINE: @kaew3699
+                LINE: @pkq8904c
               </a>
             </li>
             <li>

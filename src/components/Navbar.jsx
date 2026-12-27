@@ -1,4 +1,4 @@
-import { User, BadgeCheck, Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
@@ -15,20 +15,14 @@ const linkClass = ({ isActive }) =>
   }`;
 
 const Navbar = () => {
-  const [openDropDown, setOpenDropDown] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
-  const closeMenus = () => {
-    setOpenMenu(false);
-    setOpenDropDown(false);
-  };
+  // Account menu removed: customers have no accounts in V1, and staff open /admin/login directly
+  const closeMenus = () => setOpenMenu(false);
 
-  // Escape closes both menus
+  // Escape closes the mobile menu
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpenMenu(false);
-        setOpenDropDown(false);
-      }
+      if (e.key === 'Escape') setOpenMenu(false);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -52,44 +46,11 @@ const Navbar = () => {
         <div className="flex items-center gap-1">
           <a
             href="tel:0856633099"
-            className="mr-2 hidden items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-base font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-base font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:inline-flex"
           >
             <Phone size={18} aria-hidden="true" strokeWidth={1.75} />
             085-663-3099
           </a>
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setOpenDropDown(!openDropDown)}
-              aria-label="บัญชีผู้ใช้"
-              aria-expanded={openDropDown}
-              className="grid h-11 w-11 place-items-center rounded-full text-brand-ink transition-colors hover:bg-slate-100"
-            >
-              <User className={openDropDown ? 'text-brand' : ''} strokeWidth={1.75} />
-            </button>
-
-            {openDropDown && (
-              <div className="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-lg border border-slate-100 bg-white text-base shadow-lg">
-                <Link
-                  to="/admin/login"
-                  onClick={closeMenus}
-                  className="flex items-center gap-2 border-b border-slate-100 px-4 py-3 text-slate-700 transition-colors hover:bg-brand-soft hover:text-brand"
-                >
-                  <BadgeCheck size={18} strokeWidth={1.75} />
-                  ล็อคอินแอดมิน
-                </Link>
-                <Link
-                  to="/user/login"
-                  onClick={closeMenus}
-                  className="flex items-center gap-2 px-4 py-3 text-slate-700 transition-colors hover:bg-brand-soft hover:text-brand"
-                >
-                  <User size={18} strokeWidth={1.75} />
-                  ล็อคอินผู้ใช้
-                </Link>
-              </div>
-            )}
-          </div>
-
           <button
             type="button"
             onClick={() => setOpenMenu(!openMenu)}

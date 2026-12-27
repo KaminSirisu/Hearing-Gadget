@@ -20,8 +20,8 @@ import { heroDevices, signiaFast, signiaFun, signiaRun, shopWaitingArea, shopee,
 
 const PHONE_DISPLAY = '085-663-3099';
 const PHONE_HREF = 'tel:0856633099';
-const LINE_ID = '@kaew3699';
-const LINE_HREF = 'https://line.me/ti/p/~@kaew3699';
+const LINE_ID = '@pkq8904c';
+const LINE_HREF = 'https://line.me/R/ti/p/@pkq8904c';
 const HOURS = 'จันทร์–เสาร์ 9:00–16:30 น.';
 const STROKE = 1.75;
 
