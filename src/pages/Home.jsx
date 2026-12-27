@@ -6,7 +6,7 @@ import {
   Store,
   BadgeCheck,
   Wrench,
-  Stethoscope,
+  MessagesSquare,
   CircleX,
   CircleCheck,
   Phone,
@@ -91,7 +91,7 @@ const services = [
     items: ['อะไหล่แท้', 'รับประกันงานซ่อม'],
   },
   {
-    Icon: Stethoscope,
+    Icon: MessagesSquare,
     title: 'ปรึกษาช่างผู้เชี่ยวชาญ',
     text: 'ปรึกษาช่างได้โดยตรงที่ร้าน',
     items: ['ประเมินการได้ยินเบื้องต้น', 'ทดสอบเครื่องช่วยฟังของคุณที่ร้าน', 'แนะนำเครื่องช่วยฟังที่เหมาะสม'],
@@ -185,8 +185,9 @@ const Home = () => {
               <CallButton data-primary-cta="" />
               <LineButton />
             </div>
-            <p className="mt-4 flex items-center gap-2 text-base">
-              <Clock size={18} strokeWidth={STROKE} className="text-brand" aria-hidden="true" />
+            <p className="mt-4 flex items-center gap-2.5 text-base">
+              {/* Same 22px icon box and gap as the check-list below, so the text lines up */}
+              <Clock size={22} strokeWidth={STROKE} className="shrink-0 text-brand" aria-hidden="true" />
               เปิดทำการ {HOURS}
             </p>
 
@@ -354,17 +355,7 @@ const Home = () => {
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
-                  {/* These 3 models aren't in the online store yet, so the card's next step is asking on LINE */}
-                  <a
-                    href={LINE_HREF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`mt-auto inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-base font-semibold text-brand-ink transition-colors hover:border-accent ${focusRing}`}
-                  >
-                    <img src={line} alt="" className="h-6 w-6" />
-                    สอบถามรุ่นนี้ทาง LINE
-                    <span className="sr-only">: {p.name} (เปิดในแอป LINE)</span>
-                  </a>
+                  
                 </div>
               </li>
             ))}

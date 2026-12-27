@@ -25,7 +25,7 @@ const Footer = () => {
             </li>
             <li>
               <a href="https://line.me/R/ti/p/@pkq8904c" target="_blank" rel="noopener noreferrer" className={contactRow}>
-                <img src={line} alt="" className="h-5 w-5" />
+                <img src={line} alt="" className="h-[18px] w-[18px]" />
                 LINE: @pkq8904c
               </a>
             </li>
@@ -57,7 +57,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="bg-brand-ink px-5 py-5 text-center">
-        <p className="text-sm text-blue-100">Copyright © 2026 Hearing Gadget. All rights reserved.</p>
+        <p className="text-sm text-balance text-blue-100">Copyright © 2026 Hearing Gadget. All rights reserved.</p>
       </div>
     </footer>
   );
