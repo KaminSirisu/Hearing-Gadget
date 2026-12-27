@@ -222,18 +222,19 @@ const Home = () => {
 
       {/* Proof strip */}
       <section aria-label="ความน่าเชื่อถือ" className="px-5 pt-4 sm:px-6">
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 lg:grid-cols-4">
+        {/* Phones: one row per proof (icon left) so the 16px text has room and doesn't break into single words */}
+        <ul className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
           {proofs.map(({ Icon, title, text }) => (
             <li
               key={title}
-              className="flex flex-col items-center gap-3 bg-white px-4 py-6 text-center sm:flex-row sm:items-center sm:px-6 sm:text-left"
+              className="flex flex-row items-center gap-4 bg-white px-5 py-4 text-left sm:px-6 sm:py-6"
             >
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent-soft">
                 <Icon size={24} strokeWidth={STROKE} className="text-accent" aria-hidden="true" />
               </span>
               <div>
                 <p className="font-bold text-brand-ink">{title}</p>
-                <p className="text-sm sm:text-base">{text}</p>
+                <p className="text-base">{text}</p>
               </div>
             </li>
           ))}
@@ -256,7 +257,8 @@ const Home = () => {
                 <h3 className="text-xl font-bold text-brand-ink">ถ่านและอุปกรณ์</h3>
                 <p className="text-base text-pretty">ถ่าน ท่อ จุกหูฟัง และชุดทำความสะอาด</p>
               </div>
-              <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
+              {/* Stacked on phones: two buttons side by side were too narrow and squeezed the ↗ icon to 0px */}
+              <div className="grid shrink-0 gap-2 sm:flex">
                 {shops.map((shop) => (
                   <a
                     key={shop.name}
@@ -267,7 +269,7 @@ const Home = () => {
                   >
                     <img src={shop.logo} alt="" className="h-6 w-6 rounded object-contain" />
                     {shop.name}
-                    <ExternalLink size={16} aria-hidden="true" strokeWidth={STROKE} />
+                    <ExternalLink size={16} aria-hidden="true" strokeWidth={STROKE} className="shrink-0" />
                     <span className="sr-only">(เปิดในแท็บใหม่)</span>
                   </a>
                 ))}
@@ -463,7 +465,7 @@ const Home = () => {
               <ContactCard
                 href={PHONE_HREF}
                 icon={<Phone size={40} strokeWidth={STROKE} className="text-accent" aria-hidden="true" />}
-                title="โทรหาเรา"
+                title="โทรปรึกษา"
                 highlight={PHONE_DISPLAY}
                 note={HOURS}
               />
