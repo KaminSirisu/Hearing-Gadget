@@ -45,7 +45,7 @@ const problems = [
 ];
 
 const solutions = [
-  'ปรับความดังแยกตามเสียงสูงและเสียงต่ำ ตามผลตรวจการได้ยินของคุณ ไม่ขยายทุกเสียงเท่ากันจนหนวกหู',
+  'ปรับความดังแยกตามเสียงสูงและเสียงต่ำ ตามระดับการได้ยินของคุณ ไม่ขยายทุกเสียงเท่ากันจนหนวกหู',
   'ครั้งแรกของโลกที่ผู้ใช้เลือกระดับเสียงที่เหมาะกับตัวเองได้เอง ไม่ต้องกลับไปให้ช่างปรับทุกครั้ง',
 ];
 
@@ -96,6 +96,13 @@ const services = [
     text: 'ปรึกษาช่างได้โดยตรงที่ร้าน',
     items: ['ประเมินการได้ยินเบื้องต้น', 'ทดสอบเครื่องช่วยฟังของคุณที่ร้าน', 'แนะนำเครื่องช่วยฟังที่เหมาะสม'],
   },
+];
+
+// What happens after you contact us. Each step uses facts already on the page (appointment, basic assessment, fitting)
+const steps = [
+  { title: 'ทักแชทหรือโทรหาเรา', text: 'เล่าอาการให้ช่างฟัง ช่างจะแนะนำเบื้องต้นก่อน' },
+  { title: 'นัดวันเข้ามาที่ร้าน', text: 'ที่ซอยนวมินทร์ 143 เลือกวันที่สะดวก' },
+  { title: 'ช่างช่วยเลือกและปรับเครื่อง', text: 'ประเมินการได้ยินเบื้องต้น แล้วปรับเครื่องให้เหมาะกับคุณ' },
 ];
 
 const shops = [
@@ -429,6 +436,27 @@ const Home = () => {
             title="ปรึกษาปัญหาการได้ยิน"
             subtitle="ไม่แน่ใจว่าเครื่องแบบไหนเหมาะกับคุณ? ติดต่อช่างผู้เชี่ยวชาญของเราได้ตามช่องทางที่สะดวก"
           />
+
+          {/* Numbers carry meaning here (it's a sequence), so an <ol>; kept flat so it doesn't compete with the cards below */}
+          <ol className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3 md:gap-8" aria-label="ขั้นตอนหลังติดต่อเรา">
+            {steps.map((s, i) => (
+              <li key={s.title} className="flex items-start gap-4">
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white tabular-nums"
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold text-brand-ink">
+                    <span className="sr-only">ขั้นที่ {i + 1}: </span>
+                    {s.title}
+                  </h3>
+                  <p className="mt-1 text-base leading-relaxed text-pretty">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
 
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             <li>
