@@ -366,7 +366,8 @@ const Home = () => {
               to="/products"
               className={`inline-flex items-center gap-2 rounded-full border border-brand bg-white px-7 py-3 text-lg font-semibold text-brand transition-colors hover:bg-brand hover:text-white ${focusRing}`}
             >
-              ดูเครื่องช่วยฟังและอุปกรณ์ทั้งหมด
+              {/* "รุ่นอื่น" not "ทั้งหมด": the 3 models above aren't in the online store, so don't promise them there */}
+              ดูเครื่องช่วยฟังรุ่นอื่นและอุปกรณ์
               <ArrowRight size={20} aria-hidden="true" strokeWidth={STROKE} />
             </Link>
           </div>
