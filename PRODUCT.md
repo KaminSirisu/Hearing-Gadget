@@ -31,7 +31,7 @@ Success: new customers understand why a real self-adjustable hearing aid beats a
 ## Operating Context
 
 - Customers often call or message on LINE before buying, and are encouraged to book a visit in advance.
-- At the shop, the owner (a specialist technician) offers professional hearing assessments and tests customers' hearing aids with professional testing equipment.
+- At the shop, customers can try hearing aids ("ทดลองฟังเสียงที่ร้าน", the old store's wording) and get advice from the owner (a specialist technician).
 - Today purchases happen **off-site**: Shopee (shopee.co.th/charoensi), Lazada (lazada.co.th/shop/hearing-gadget), LINE and phone. **On-site checkout is planned for a later version**, not V1.
 - The shop owner manages products, categories and company settings through the admin dashboard.
 
@@ -61,7 +61,7 @@ Success: new customers understand why a real self-adjustable hearing aid beats a
 ## Product Principles
 
 1. **Trust before selling.** Show real, verifiable proof (Thai FDA approval, Signia heritage, a real shop address, repairs) before asking anyone to buy.
-2. **Honest expertise.** The owner is a specialist hearing-aid technician with **18 years** of experience in the hearing-aid industry; show as "กว่า 10 ปี" (corrected 2026-12-27), and the shop has professional testing equipment. "Professional hearing assessment" and "test your hearing aid at the shop" are true claims. He is **not a certified audiologist**: never claim an audiologist, doctor or medical diagnosis, and keep the advice-from-a-doctor-or-audiologist disclaimer. Confirmed true (2026-12-27): Signia "world first" user self-adjustment, repair warranty. Removed as unverified: "free repair inspection", "Signia Run water resistant". Write for older readers in plain Thai: no เกน or Audiogram on customer pages.
+2. **Honest expertise.** The owner is a specialist hearing-aid technician with **18 years** of experience in the hearing-aid industry; show as "กว่า 10 ปี" (corrected 2026-12-27). He is **not a certified audiologist**: never claim an audiologist, doctor or medical diagnosis, and keep the advice-from-a-doctor-or-audiologist disclaimer. Confirmed true (2026-12-27): Signia "world first" user self-adjustment, repair warranty. Removed as unverified: "free repair inspection", "Signia Run water resistant", "hearing assessment", "test your hearing aid at the shop", "genuine parts (อะไหล่แท้)" (2026-12-27). **Source rule:** proof claims must be on hearinggadget.com; owner-confirmed exceptions kept: 10+ years, repair warranty, after-sales service, hours 9:00–16:30, Shopee/Lazada shops. Write for older readers in plain Thai: no เกน or Audiogram on customer pages.
 3. **Explain, don't hype.** Older customers and worried family members need clear Thai explanations of why this product is different, not marketing slogans.
 4. **Two doors.** New customers learn and decide; returning users jump straight to accessories and repairs. Both paths stay one step from the home page.
 5. **Contact is part of buying.** Phone, LINE and marketplace links are primary actions until on-site checkout exists.
