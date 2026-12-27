@@ -350,11 +350,11 @@ const Home = () => {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-[auto_1fr] lg:gap-16">
           <p className="font-heading text-6xl font-extrabold text-white sm:text-7xl">
             100<span className="text-accent">+</span>
-            <span className="mt-1 block text-xl font-semibold text-blue-50">ปี แห่งการผลิตเครื่องช่วยฟัง</span>
+            <span className="mt-1 block text-xl font-semibold text-white">ปี แห่งการผลิตเครื่องช่วยฟัง</span>
           </p>
           <div>
             <h2 className="text-2xl font-bold text-white sm:text-3xl">เกี่ยวกับ Signia</h2>
-            <p className="mt-4 text-lg leading-relaxed text-blue-50">
+            <p className="mt-4 text-lg leading-relaxed text-pretty text-white">
               Signia คือแบรนด์เครื่องช่วยฟังที่เดิมใช้ชื่อ Siemens ผู้นำด้านเทคโนโลยีการได้ยินระดับโลก
               ด้วยประสบการณ์กว่า 100 ปีในการพัฒนาเครื่องช่วยฟัง มุ่งมั่นสร้างนวัตกรรมที่ช่วยให้ผู้ใช้กลับมาได้ยินเสียงที่ชัดเจนและเป็นธรรมชาติอีกครั้ง
             </p>

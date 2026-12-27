@@ -10,7 +10,7 @@ const links = [
 ];
 
 const linkClass = ({ isActive }) =>
-  `rounded-full px-4 py-2 transition-colors ${
+  `inline-flex min-h-11 items-center rounded-full px-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
     isActive ? 'font-semibold text-brand' : 'text-body hover:text-brand'
   }`;
 
@@ -37,7 +37,7 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 shadow-[0_4px_16px_-12px_rgb(23_64_106/0.35)] backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
-        <Link to="/" className="text-xl font-bold tracking-wide whitespace-nowrap text-brand sm:text-2xl">
+        <Link to="/" className="inline-flex min-h-11 items-center gap-1.5 text-xl font-bold tracking-wide whitespace-nowrap text-brand sm:text-2xl">
           Hearing <span className="text-brand-ink">Gadget</span>
         </Link>
 
@@ -108,7 +108,7 @@ const Navbar = () => {
           <ul className="flex flex-col gap-1 text-lg">
             {links.map((l) => (
               <li key={l.to}>
-                <NavLink to={l.to} end={l.end} onClick={closeMenus} className={(s) => `block ${linkClass(s)} py-3`}>
+                <NavLink to={l.to} end={l.end} onClick={closeMenus} className={(s) => `${linkClass(s)} w-full py-3`}>
                   {l.label}
                 </NavLink>
               </li>
