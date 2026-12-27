@@ -16,6 +16,7 @@ import signiaFast from "./assets/photos/signia-fast.jpg";
 import signiaFun from "./assets/photos/signia-fun.jpg";
 import signiaRun from "./assets/photos/signia-run.jpg";
 import siemensPocket from "./assets/photos/siemens-pocket.jpg";
+import shopWaitingArea from "./assets/photos/shop-waiting-area.jpg";
 
 
 export {
@@ -36,5 +37,6 @@ export {
     signiaFast,
     signiaFun,
     signiaRun,
-    siemensPocket
+    siemensPocket,
+    shopWaitingArea
 }

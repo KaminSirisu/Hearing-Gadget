@@ -16,7 +16,7 @@ import {
   ArrowRight,
   Info,
 } from 'lucide-react';
-import { heroDevices, signiaFast, signiaFun, signiaRun, shopee, lazada, line } from '../image.js';
+import { heroDevices, signiaFast, signiaFun, signiaRun, shopWaitingArea, shopee, lazada, line } from '../image.js';
 
 const PHONE_DISPLAY = '085-663-3099';
 const PHONE_HREF = 'tel:0856633099';
@@ -26,7 +26,6 @@ const HOURS = 'จันทร์–เสาร์ 9:00–16:30 น.';
 const STROKE = 1.75;
 
 const heroPoints = [
-  'ทดสอบการได้ยินด้วยเครื่องมือมืออาชีพที่ร้าน',
   'ช่างประสบการณ์กว่า 10 ปี ปรับตั้งเครื่องให้',
   'รับซ่อมเครื่องช่วยฟัง อะไหล่แท้',
   'รับประกันสินค้า 1 ปี',
@@ -193,7 +192,7 @@ const Home = () => {
               เปิดทำการ {HOURS}
             </p>
 
-            <ul className="mt-8 grid gap-x-6 gap-y-2.5 border-t border-slate-200 pt-6 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-y-2.5 border-t border-slate-200 pt-6">
               {heroPoints.map((point) => (
                 <li key={point} className="flex items-start gap-2.5 text-base leading-relaxed">
                   <CircleCheck size={22} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
@@ -336,12 +335,19 @@ const Home = () => {
               title="บริการของเรา"
               subtitle="ดูแลเครื่องช่วยฟังของคุณตั้งแต่เลือกซื้อ ปรับตั้ง จนถึงซ่อมบำรุง โดยช่างผู้เชี่ยวชาญประสบการณ์กว่า 10 ปีในวงการเครื่องช่วยฟัง"
             />
-            <div className="mt-8 rounded-3xl bg-accent-soft p-6">
-              <p className="flex items-start gap-2.5 font-semibold text-brand-ink">
+            <div className="mt-8 rounded-3xl bg-accent-soft p-3 pb-6">
+              {/* Real shop photo so customers recognise the place when they arrive */}
+              <img
+                src={shopWaitingArea}
+                alt="มุมนั่งรอภายในร้าน Hearing Gadget"
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-2xl object-cover"
+              />
+              <p className="mt-5 flex items-start gap-2.5 px-3 font-semibold text-brand-ink">
                 <MapPin size={22} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                 หน้าร้าน ซอยนวมินทร์ 143 เขตบึงกุ่ม กรุงเทพฯ
               </p>
-              <p className="mt-2 pl-8 text-base">เปิด {HOURS} กรุณานัดหมายล่วงหน้า</p>
+              <p className="mt-2 pl-11 pr-3 text-base">เปิด {HOURS} กรุณานัดหมายล่วงหน้า</p>
             </div>
           </div>
 
