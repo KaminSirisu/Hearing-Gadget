@@ -1,328 +1,471 @@
-import Navbar from '../components/Navbar.jsx';
-import Footer from '../components/Footer.jsx';
-import HorizontalLine from '../components/HorizontalLine.jsx';
-import VerticalLine from '../components/VerticalLine.jsx';
-import { 
-  heroBanner, 
-  signia, 
-  shopee, 
-  lazada, 
-  line, 
-  phoneCall,
-  ear,
-  lightBulb,
-  feather,
-  insurance
-} from '../image.js';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ShieldCheck,
+  Award,
+  Store,
+  BadgeCheck,
+  Wrench,
+  Stethoscope,
+  CircleX,
+  CircleCheck,
+  Phone,
+  MapPin,
+  Clock,
+  ExternalLink,
+  ArrowRight,
+  Info,
+} from 'lucide-react';
+import { heroDevices, signiaFast, signiaFun, signiaRun, shopee, lazada, line } from '../image.js';
 
+const PHONE_DISPLAY = '085-663-3099';
+const PHONE_HREF = 'tel:0856633099';
+const LINE_ID = '@kaew3699';
+const LINE_HREF = 'https://line.me/ti/p/~@kaew3699';
+const HOURS = 'จันทร์–เสาร์ 9:00–16:30 น.';
+const STROKE = 1.75;
 
-const CheckIcon = () => (
-  <svg className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-  </svg>
-);
-
-const WarnIcon = () => (
-  <svg className="w-6 h-6 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.538-1.333-3.308 0L3.732 16c-.77 1.333.192 3 1.732 3z" />
-  </svg>
-);
-
-const products = [
-  {
-    name: 'Signia Fast',
-    tag: 'เหมาะสำหรับผู้เริ่มต้นใช้งาน',
-    desc: 'เครื่องช่วยฟังดิจิตอลคุณภาพสูง',
-    features: [
-      'เสียงพูดชัดเจนในทุกสถานการณ์',
-      'ปรับเสียงอัตโนมัติตามสภาพแวดล้อม',
-      'เชื่อมต่ออุปกรณ์ได้ง่าย',
-      'แบตเตอรี่ใช้งานได้นาน',
-    ],
-  },
-  {
-    name: 'Signia Fun',
-    tag: 'เหมาะสำหรับการใช้งานในชีวิตประจำวัน',
-    desc: 'เครื่องช่วยฟังดิจิตอลคุณภาพสูง',
-    features: [
-      'ดีไซน์สวยงาม สวมใส่สบาย',
-      'เสียงเป็นธรรมชาติ',
-      'ลดเสียงรบกวนรอบข้าง',
-      'ใช้งานง่ายด้วยปุ่มควบคุม',
-    ],
-  },
-  {
-    name: 'Signia Run',
-    tag: 'เหมาะสำหรับผู้ที่ใช้ชีวิตแอคทีฟ',
-    desc: 'เครื่องช่วยฟังดิจิตอลคุณภาพสูง',
-    features: [
-      'ประสิทธิภาพสูงในทุกสภาพแวดล้อม',
-      'รองรับกิจกรรมที่หลากหลาย',
-      'กันน้ำ กันเหงื่อและความชื้น',
-      'เชื่อมต่อสายได้โดยตรง',
-    ],
-  },
+const heroPoints = [
+  'ทดสอบการได้ยินด้วยเครื่องมือมืออาชีพที่ร้าน',
+  'ปรับตั้งเครื่องโดยช่างผู้เชี่ยวชาญ',
+  'รับซ่อมเครื่องช่วยฟัง อะไหล่แท้',
+  'รับประกันสินค้า 1 ปี',
 ];
 
-const features = [
-  { icon: <img src={ear} alt="Ear" className='w-10 h-10'/>, label: 'ได้ยินชัดเจนยิ่งขึ้น' },
-  { icon: <img src={lightBulb} alt="Light Bulb" className='w-10 h-10' />, label: 'เทคโนโลยีทันสมัย' },
-  { icon: <img src={feather} alt="Feather" className='w-10 h-10' />, label: 'สวมใส่สบาย น้ำหนักเบา' },
-  { icon: <img src={insurance} alt="Warranty" className='w-10 h-10' />, label: 'รับประกันคุณภาพ' },
+const proofs = [
+  { Icon: ShieldCheck, title: 'ผ่านการรับรอง อย.', text: 'นำเข้าเป็นเครื่องมือแพทย์' },
+  { Icon: Award, title: 'Signia เดิมคือ Siemens', text: 'ผลิตเครื่องช่วยฟังกว่า 100 ปี' },
+  { Icon: Store, title: 'มีหน้าร้านจริง', text: 'ซอยนวมินทร์ 143 กรุงเทพฯ' },
+  { Icon: BadgeCheck, title: 'รับประกัน 1 ปี', text: 'พร้อมบริการหลังการขาย' },
 ];
 
 const problems = [
   'ขยายเสียงเท่าๆ กันในทุกความถี่ ปรับเกนรายความถี่ไม่ได้',
-  'มีเสียงรบกวนมากซึ่งอาจเป็นอันตรายต่อการได้ยิน',
+  'มีเสียงรบกวนมาก ซึ่งอาจเป็นอันตรายต่อการได้ยิน',
   'ทำให้ผู้ป่วยบางรายไม่อยากใช้เครื่องช่วยฟังอีกเลย',
   'ส่งผลให้ขาดโอกาสใช้ชีวิตปกติ อาจนำไปสู่ภาวะซึมเศร้า',
 ];
 
+const solutions = [
+  'ปรับเกนการขยายแยกแต่ละช่วงความถี่ ตามผล Audiogram ให้พอดีกับระดับการสูญเสียการได้ยิน',
+  'ครั้งแรกในโลกที่ผู้ใช้เลือกเกนขยายและความดังที่เหมาะสมได้เอง ไม่ต้องไปปรับที่ศูนย์บริการทุกครั้ง',
+  'ได้รับการรับรองจาก อย. กระทรวงสาธารณสุข สำหรับการนำเข้าเครื่องมือแพทย์',
+];
+
+const products = [
+  {
+    name: 'Signia Fast',
+    image: signiaFast,
+    tag: 'เหมาะสำหรับผู้เริ่มต้นใช้งาน',
+    features: ['เสียงพูดชัดเจนในทุกสถานการณ์', 'ปรับเสียงอัตโนมัติตามสภาพแวดล้อม', 'แบตเตอรี่ใช้งานได้นาน'],
+  },
+  {
+    name: 'Signia Fun',
+    image: signiaFun,
+    tag: 'เหมาะสำหรับการใช้งานในชีวิตประจำวัน',
+    features: ['ดีไซน์สวยงาม สวมใส่สบาย', 'เสียงเป็นธรรมชาติ ลดเสียงรบกวน', 'ใช้งานง่ายด้วยปุ่มควบคุม'],
+  },
+  {
+    name: 'Signia Run',
+    image: signiaRun,
+    tag: 'เหมาะสำหรับผู้ที่ใช้ชีวิตแอคทีฟ',
+    features: ['ประสิทธิภาพสูงในทุกสภาพแวดล้อม', 'กันน้ำ กันเหงื่อและความชื้น', 'รองรับกิจกรรมที่หลากหลาย'],
+  },
+];
+
+const services = [
+  {
+    Icon: Wrench,
+    title: 'บริการซ่อมเครื่องช่วยฟัง',
+    text: 'ตรวจเช็ค ทำความสะอาด ซ่อมแซม โดยช่างผู้เชี่ยวชาญ อะไหล่แท้ รับซ่อมเครื่องแบบกล่องยี่ห้อ Siemens, Rexton, Akera',
+    items: ['ตรวจเช็คและประเมินอาการฟรี', 'ซ่อมด่วน รวดเร็ว', 'รับประกันงานซ่อม'],
+  },
+  {
+    Icon: Stethoscope,
+    title: 'ปรึกษาช่างผู้เชี่ยวชาญ',
+    text: 'ช่างผู้เชี่ยวชาญด้านเครื่องช่วยฟังประสบการณ์ยาวนาน พร้อมเครื่องมือทดสอบการได้ยินแบบมืออาชีพที่ร้าน',
+    items: ['ประเมินการได้ยินเบื้องต้น', 'ทดสอบเครื่องช่วยฟังของคุณที่ร้าน', 'แนะนำเครื่องช่วยฟังที่เหมาะสม'],
+  },
+];
+
+const shops = [
+  { name: 'Shopee', logo: shopee, href: 'https://shopee.co.th/charoensi' },
+  { name: 'Lazada', logo: lazada, href: 'https://www.lazada.co.th/shop/hearing-gadget' },
+];
+
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+const softShadow = 'shadow-[0_16px_40px_-24px_rgb(23_64_106/0.35)]';
+
+const CallButton = ({ className = '', ...rest }) => (
+  <a
+    href={PHONE_HREF}
+    {...rest}
+    className={`inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-lg font-semibold whitespace-nowrap text-white shadow-[0_8px_20px_-8px_rgb(28_117_188/0.6)] transition-colors hover:bg-brand-hover ${focusRing} ${className}`}
+  >
+    <Phone size={20} aria-hidden="true" strokeWidth={STROKE} />
+    โทรปรึกษา {PHONE_DISPLAY}
+  </a>
+);
+
+const LineButton = ({ className = '' }) => (
+  <a
+    href={LINE_HREF}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3 text-lg font-semibold whitespace-nowrap text-brand-ink transition-colors hover:border-accent hover:bg-accent-soft ${focusRing} ${className}`}
+  >
+    <img src={line} alt="" className="h-7 w-7" />
+    แชท LINE
+    <span className="sr-only">(เปิดในแอป LINE)</span>
+  </a>
+);
+
+// Section title with a short green rule under it: the signature mark of this theme
+const SectionTitle = ({ title, subtitle, align = 'center' }) => (
+  <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-xl'}>
+    <h2 className="text-3xl leading-snug font-bold text-balance text-brand sm:text-4xl">{title}</h2>
+    <span
+      aria-hidden="true"
+      className={`mt-4 block h-1 w-14 rounded-full bg-accent ${align === 'center' ? 'mx-auto' : ''}`}
+    />
+    {subtitle && <p className="mt-5 text-lg leading-relaxed text-pretty">{subtitle}</p>}
+  </div>
+);
+
+const ContactCard = ({ as: Tag = 'a', icon, title, highlight, note, className = '', ...rest }) => (
+  <Tag
+    {...rest}
+    className={`flex h-full flex-col items-center rounded-3xl bg-white p-8 text-center transition-transform duration-300 ease-out hover:-translate-y-1 ${softShadow} ${focusRing} ${className}`}
+  >
+    {icon}
+    <span className="mt-4 text-xl font-bold text-brand-ink">{title}</span>
+    <span className="mt-1 text-2xl font-bold text-brand tabular-nums">{highlight}</span>
+    <span className="mt-2 text-base">{note}</span>
+  </Tag>
+);
+
 const Home = () => {
+  // Show the sticky phone bar only after the hero's call/LINE buttons scroll out of view
+  const heroActionsRef = useRef(null);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
+  useEffect(() => {
+    const el = heroActionsRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setShowStickyBar(!entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="bg-gray-50 min-h-screen">
-
-      {/* Hero Banner */}
-      <section>
-        <div className="relative w-full">
-          <img src={heroBanner} alt="Hero section" className="object-cover w-full h-full" />
-          <div className="absolute inset-0 flex items-center justify-center text-center right-180 flex-col gap-5">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#283d6c] leading-tight">
-              การหาซื้อเครื่องช่วยฟังดีๆ สักเครื่อง <br />
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-emerald-400">
-                จะไม่ใช่เรื่องยุ่งยากอีกต่อไป
-              </span>
+    <div className="bg-white">
+      {/* Hero: text on white, real product photo beside it */}
+      <section className="bg-gradient-to-b from-brand-soft to-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-16 lg:pb-20">
+          <div>
+            <h1 className="text-[2rem] leading-snug font-extrabold text-balance text-brand-ink sm:text-5xl sm:leading-tight">
+              การหาซื้อเครื่องช่วยฟังดีๆ สักเครื่อง <span className="text-brand">จะไม่ใช่เรื่องยุ่งยากอีกต่อไป</span>
             </h1>
-            <p className="text-slate-500 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              พบกับเครื่องช่วยฟังแบรนด์ <strong className="text-slate-800">Signia</strong> นวัตกรรมระดับโลกที่ให้คุณเลือกปรับเกนขยายและความดังที่เหมาะสมได้ด้วยตนเองผ่านระบบอัจฉริยะ แม่นยำ และปลอดภัย
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty">
+              พบกับเครื่องช่วยฟังแบรนด์ <strong className="font-bold text-brand-ink">Signia</strong>{' '}
+              นวัตกรรมระดับโลกที่ให้คุณเลือกปรับเกนขยายและความดังที่เหมาะสมได้ด้วยตนเอง แม่นยำ และปลอดภัย
             </p>
-          </div>
-        </div>
-      </section>
 
-      {/* Feature Icons */}
-      <section className="bg-white py-10">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-            {features.map((f) => (
-              <div key={f.label} className="flex flex-col items-center gap-2">
-                {f.icon}
-                <p className="text-sm font-medium text-[#283d6c]">{f.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <HorizontalLine className="bg-gray-100" />
-
-      {/* FDA + Brand Badge */}
-      <section className="bg-white py-8">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8">
-            <div className="flex items-center gap-4">
-              <p className="text-md text-gray-500 font-medium">ตัวแทนจำหน่ายอย่างเป็นทางการ</p>
-              <img src={signia} alt="Signia" className='w-20 h-20'/>
+            <div ref={heroActionsRef} className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <CallButton data-primary-cta="" />
+              <LineButton />
             </div>
-          </div>
-        </div>
-      </section>
-      <HorizontalLine className="bg-gray-100" />
-
-      {/* Problem Section */}
-      <section className="py-16 bg-red-50">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <span className="inline-block bg-red-100 text-red-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">ปัญหาที่พบบ่อย</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">เครื่องช่วยฟังทั่วไปในตลาดออนไลน์</h2>
-            <p className="text-gray-500 mt-2 max-w-xl mx-auto">สินค้าส่วนใหญ่ที่ขายตาม Website เป็นเพียงเครื่องขยายเสียงในรูปแบบเครื่องช่วยฟัง ซึ่งมีปัญหาสำคัญที่อาจเป็นอันตราย</p>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {problems.map((p) => (
-              <div key={p} className="flex items-start gap-3 bg-white rounded-xl p-4 shadow-sm border border-red-100">
-                <WarnIcon />
-                <p className="text-gray-700 text-sm leading-relaxed">{p}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Signia Solution */}
-      <section className="py-16 bg-white">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <span className="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">นวัตกรรมจาก Signia</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#283d6c]">ทางออกที่แท้จริงสำหรับผู้มีปัญหาการได้ยิน</h2>
-            <p className="text-gray-500 mt-2 max-w-2xl mx-auto">
-              Siemens/Signia ผู้มีประสบการณ์การผลิตเครื่องช่วยฟังกว่า 100 ปี ได้พัฒนาเทคโนโลยีที่ให้ผู้ใช้สามารถปรับเกนการขยายที่เหมาะสมได้ด้วยตนเอง
+            <p className="mt-4 flex items-center gap-2 text-base">
+              <Clock size={18} strokeWidth={STROKE} className="text-brand" aria-hidden="true" />
+              เปิดทำการ {HOURS}
             </p>
+
+            <ul className="mt-8 grid gap-x-6 gap-y-2.5 border-t border-slate-200 pt-6 sm:grid-cols-2">
+              {heroPoints.map((point) => (
+                <li key={point} className="flex items-start gap-2.5 text-base leading-relaxed">
+                  <CircleCheck size={22} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="grid sm:grid-cols-3 gap-6 text-center">
-            <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
-              <div className="text-4xl mb-3">🎯</div>
-              <h3 className="font-bold text-[#283d6c] mb-2">ปรับเกนรายความถี่ได้</h3>
-              <p className="text-gray-600 text-sm">กำหนดเกนการขยายแต่ละช่วงความถี่จากผล Audiogram ของผู้ป่วยส่วนใหญ่ให้พอดีกับระดับการสูญเสียการได้ยิน</p>
+
+          <div>
+            <img
+              src={heroDevices}
+              alt="เครื่องช่วยฟัง Signia หลายรุ่นวางบนโต๊ะ ทั้งแบบทัดหลังหูและแบบใส่ในช่องหู"
+              width="1280"
+              height="1200"
+              className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_24px_48px_-24px_rgb(23_64_106/0.4)] lg:aspect-[16/15]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Proof strip */}
+      <section aria-label="ความน่าเชื่อถือ" className="px-5 pt-4 sm:px-6">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 lg:grid-cols-4">
+          {proofs.map(({ Icon, title, text }) => (
+            <li
+              key={title}
+              className="flex flex-col items-center gap-3 bg-white px-4 py-6 text-center sm:flex-row sm:items-center sm:px-6 sm:text-left"
+            >
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent-soft">
+                <Icon size={24} strokeWidth={STROKE} className="text-accent" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-bold text-brand-ink">{title}</p>
+                <p className="text-sm sm:text-base">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Why Signia: one comparison instead of two card grids */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <SectionTitle
+            title="ทางออกที่แท้จริงสำหรับผู้มีปัญหาการได้ยิน"
+            subtitle="สินค้าส่วนใหญ่ที่ขายตามเว็บไซต์เป็นเพียงเครื่องขยายเสียงในรูปแบบเครื่องช่วยฟัง Siemens/Signia จึงพัฒนาเทคโนโลยีที่ปรับการขยายให้เหมาะกับการได้ยินของแต่ละคน"
+          />
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-7 sm:p-9">
+              <h3 className="text-xl font-bold text-slate-700">เครื่องขยายเสียงทั่วไปในตลาดออนไลน์</h3>
+              <ul className="mt-6 space-y-4">
+                {problems.map((p) => (
+                  <li key={p} className="flex items-start gap-3 text-lg leading-relaxed">
+                    <CircleX size={24} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
-              <div className="text-4xl mb-3">🌍</div>
-              <h3 className="font-bold text-[#283d6c] mb-2">เลือกความดังได้ด้วยตนเอง</h3>
-              <p className="text-gray-600 text-sm">ครั้งแรกในโลกที่ผู้ใช้เลือกเกนขยายและความดังที่เหมาะสมได้เอง ลดความจำเป็นต้องปรับที่ศูนย์บริการทุกครั้ง</p>
-            </div>
-            <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
-              <div className="text-4xl mb-3">✅</div>
-              <h3 className="font-bold text-[#283d6c] mb-2">ผ่านการรับรอง อย.</h3>
-              <p className="text-gray-600 text-sm">ได้รับการรับรองจากสำนักงานคณะกรรมการอาหารและยา กระทรวงสาธารณสุข สำหรับการนำเข้าเครื่องมือแพทย์</p>
+
+            <div className="rounded-3xl border border-brand/20 bg-brand-soft p-7 sm:p-9">
+              <h3 className="text-xl font-bold text-brand-ink">เครื่องช่วยฟัง Signia</h3>
+              <ul className="mt-6 space-y-4">
+                {solutions.map((s) => (
+                  <li key={s} className="flex items-start gap-3 text-lg leading-relaxed text-slate-700">
+                    <CircleCheck size={24} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Products */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <span className="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">สินค้าของเรา</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#283d6c]">เครื่องช่วยฟังคุณภาพสูงจาก Signia</h2>
-            <p className="text-gray-500 mt-2">ครอบคลุมทุกระดับหูตึง เลือกรุ่นที่เหมาะกับไลฟ์สไตล์ของคุณ</p>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-6">
+      {/* Products with real photos */}
+      <section className="bg-brand-soft py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <SectionTitle
+            title="รุ่นยอดนิยมของเรา"
+            subtitle="เครื่องช่วยฟังแบบทัดหลังหูจาก Signia ช่างของเราช่วยเลือกรุ่นที่เหมาะกับระดับการได้ยินของคุณ"
+          />
+
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p) => (
-              <div key={p.name} className="bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col overflow-hidden">
-                <div className="bg-[#283d6c] px-5 py-4">
-                  <h3 className="text-white font-bold text-lg">{p.name}</h3>
-                  <p className="text-blue-200 text-xs mt-0.5">{p.desc}</p>
-                </div>
-                <div className="p-5 flex-1 flex flex-col gap-3">
-                  <ul className="space-y-2 flex-1">
+              <li key={p.name} className={`flex flex-col overflow-hidden rounded-3xl bg-white ${softShadow}`}>
+                <img
+                  src={p.image}
+                  alt={`เครื่องช่วยฟัง ${p.name} แบบทัดหลังหู`}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full bg-white object-cover sm:aspect-[5/6]"
+                />
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-2xl font-bold text-brand-ink">{p.name}</h3>
+                  <p className="mt-1 font-semibold text-brand">{p.tag}</p>
+                  <ul className="mt-4 space-y-2">
                     {p.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-gray-700">
-                        <CheckIcon />
+                      <li key={f} className="flex items-start gap-2.5 text-base leading-relaxed">
+                        <CircleCheck size={20} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                         {f}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-4">
-                    <HorizontalLine className="mb-4 bg-gray-100" />
-                    <span className="inline-block bg-blue-50 text-blue-700 text-xs font-medium px-3 py-1.5 rounded-full">
-                      {p.tag}
-                    </span>
-                  </div>
+                  <p className="mt-auto pt-5 text-sm text-slate-600">รับประกัน 1 ปี · ผ่านการรับรอง อย.</p>
                 </div>
-              </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 text-center">
+            <Link
+              to="/products"
+              className={`inline-flex items-center gap-2 rounded-full border border-brand bg-white px-7 py-3 text-lg font-semibold text-brand transition-colors hover:bg-brand hover:text-white ${focusRing}`}
+            >
+              ดูเครื่องช่วยฟังและอุปกรณ์ทั้งหมด
+              <ArrowRight size={20} aria-hidden="true" strokeWidth={STROKE} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Services: intro and shop on the left, two service rows on the right */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <SectionTitle
+              align="left"
+              title="บริการของเรา"
+              subtitle="ดูแลเครื่องช่วยฟังของคุณตั้งแต่เลือกซื้อ ปรับตั้ง จนถึงซ่อมบำรุง โดยช่างผู้เชี่ยวชาญที่มีประสบการณ์ในวงการเครื่องช่วยฟังมายาวนาน"
+            />
+            <div className="mt-8 rounded-3xl bg-accent-soft p-6">
+              <p className="flex items-start gap-2.5 font-semibold text-brand-ink">
+                <MapPin size={22} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                หน้าร้าน ซอยนวมินทร์ 143 เขตบึงกุ่ม กรุงเทพฯ
+              </p>
+              <p className="mt-2 pl-8 text-base">เปิด {HOURS} กรุณานัดหมายล่วงหน้า</p>
+            </div>
+          </div>
+
+          <ul className="divide-y divide-slate-200 border-y border-slate-200">
+            {services.map(({ Icon, title, text, items }) => (
+              <li key={title} className="flex gap-5 py-8">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-soft">
+                  <Icon size={28} strokeWidth={STROKE} className="text-brand" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-2xl font-bold text-brand-ink">{title}</h3>
+                  <p className="mt-2 text-lg leading-relaxed">{text}</p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {items.map((item) => (
+                      <li key={item} className="rounded-full border border-slate-200 px-4 py-1.5 text-base text-slate-700">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Heritage band */}
+      <section className="bg-brand py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-[auto_1fr] lg:gap-16">
+          <p className="font-heading text-6xl font-extrabold text-white sm:text-7xl">
+            100<span className="text-accent">+</span>
+            <span className="mt-1 block text-xl font-semibold text-blue-50">ปี แห่งการผลิตเครื่องช่วยฟัง</span>
+          </p>
+          <div>
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">เกี่ยวกับ Signia</h2>
+            <p className="mt-4 text-lg leading-relaxed text-blue-50">
+              Signia คือแบรนด์เครื่องช่วยฟังจาก Siemens ผู้นำด้านเทคโนโลยีการได้ยินระดับโลก
+              ด้วยประสบการณ์กว่า 100 ปีในการพัฒนาเครื่องช่วยฟัง มุ่งมั่นสร้างนวัตกรรมที่ช่วยให้ผู้ใช้กลับมาได้ยินเสียงที่ชัดเจนและเป็นธรรมชาติอีกครั้ง
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Consult: three contact cards */}
+      <section className="bg-brand-soft py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <SectionTitle
+            title="ปรึกษาปัญหาการได้ยิน"
+            subtitle="ไม่แน่ใจว่าเครื่องแบบไหนเหมาะกับคุณ? ติดต่อช่างผู้เชี่ยวชาญของเราได้ตามช่องทางที่สะดวก"
+          />
+
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            <li>
+              <ContactCard
+                href={PHONE_HREF}
+                icon={<Phone size={40} strokeWidth={STROKE} className="text-accent" aria-hidden="true" />}
+                title="โทรหาเรา"
+                highlight={PHONE_DISPLAY}
+                note={HOURS}
+              />
+            </li>
+            <li>
+              <ContactCard
+                href={LINE_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`แชท LINE ${LINE_ID} (เปิดในแอป LINE)`}
+                icon={<img src={line} alt="" className="h-10 w-10" />}
+                title="แชท LINE"
+                highlight={LINE_ID}
+                note="ส่งข้อความสอบถามได้เลย"
+              />
+            </li>
+            <li>
+              <ContactCard
+                as={Link}
+                to="/contact"
+                icon={<MapPin size={40} strokeWidth={STROKE} className="text-accent" aria-hidden="true" />}
+                title="มาที่ร้าน"
+                highlight="นวมินทร์ 143"
+                note="นัดหมายล่วงหน้า ดูแผนที่และที่อยู่"
+              />
+            </li>
+          </ul>
+
+          <p className="mx-auto mt-10 flex w-fit max-w-2xl items-start gap-2 text-left text-base text-slate-600">
+            <Info size={20} strokeWidth={STROKE} className="mt-0.5 shrink-0" aria-hidden="true" />
+            ข้อมูลบนเว็บไซต์เป็นคำแนะนำเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์ หากมีอาการผิดปกติควรปรึกษาแพทย์
+          </p>
+        </div>
+      </section>
+
+      {/* Buy online: slim secondary strip */}
+      <section className="py-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 sm:px-6 md:flex-row">
+          <div className="text-center md:text-left">
+            <h2 className="text-2xl font-bold text-brand-ink">สั่งซื้อออนไลน์</h2>
+            <p className="mt-1 text-lg">สินค้าและอุปกรณ์ของเรามีจำหน่ายบน Shopee และ Lazada</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {shops.map((shop) => (
+              <a
+                key={shop.name}
+                href={shop.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center justify-center gap-3 rounded-full border border-slate-300 bg-white px-6 py-3 text-lg font-semibold whitespace-nowrap text-brand-ink transition-colors hover:border-brand hover:bg-brand-soft ${focusRing}`}
+              >
+                <img src={shop.logo} alt="" className="h-7 w-7 rounded object-contain" />
+                ร้านเราบน {shop.name}
+                <ExternalLink size={18} aria-hidden="true" strokeWidth={STROKE} />
+                <span className="sr-only">(เปิดในแท็บใหม่)</span>
+              </a>
             ))}
           </div>
-          <p className="text-center text-sm text-gray-500 mt-6 flex items-center justify-center gap-2">
-            <CheckIcon />
-            รับประกันเครื่องช่วยฟัง 1 ปี พร้อมบริการหลังการขายมาตรฐาน
-          </p>
         </div>
       </section>
 
-      {/* Buy CTA */}
-      <section className="py-14 bg-white">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#283d6c] mb-2">สั่งซื้อสินค้ากับเราได้ที่</h2>
-          <p className="text-gray-500 mb-8 text-sm">ช้อปปิ้งออนไลน์สะดวก ปลอดภัย มั่นใจได้</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="https://shopee.co.th/charoensi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-xl text-lg transition-colors shadow-md"
-            >
-              <img src={shopee} alt="Shopee" className='w-10 h-10'/> ซื้อที่ Shopee
-            </a>
-            <a
-              href="https://www.lazada.co.th/shop/hearing-gadget"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 bg-[#283d6c] hover:bg-[#1e2e52] text-white font-bold px-8 py-4 rounded-xl text-lg transition-colors shadow-md"
-            >
-              <img src={lazada} alt="Lazada" className='w-10 h-10 rounded-xl'/> ซื้อที่ Lazada
-            </a>
-          </div>
+      {/* Sticky mobile contact bar, revealed after the hero buttons leave the screen */}
+      <div
+        className={`sticky bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-sm transition-[opacity,translate] duration-300 ease-out lg:hidden ${
+          showStickyBar ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0'
+        }`}
+        aria-hidden={!showStickyBar}
+      >
+        <div className="mx-auto flex max-w-md gap-3">
+          <a
+            href={PHONE_HREF}
+            tabIndex={showStickyBar ? undefined : -1}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-full bg-brand py-3 text-lg font-semibold text-white ${focusRing}`}
+          >
+            <Phone size={20} aria-hidden="true" strokeWidth={STROKE} />
+            โทรปรึกษา
+          </a>
+          <a
+            href={LINE_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={showStickyBar ? undefined : -1}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white py-2.5 text-lg font-semibold text-brand-ink ${focusRing}`}
+          >
+            <img src={line} alt="" className="h-6 w-6" />
+            แชท LINE
+            <span className="sr-only">(เปิดในแอป LINE)</span>
+          </a>
         </div>
-      </section>
-
-      {/* Services */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <span className="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">บริการของเรา</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#283d6c]">เราพร้อมดูแลคุณทุกขั้นตอน</h2>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex gap-5">
-              <div className="text-4xl shrink-0">🔧</div>
-              <div>
-                <h3 className="font-bold text-[#283d6c] text-lg mb-2">บริการซ่อมเครื่องช่วยฟัง</h3>
-                <p className="text-gray-500 text-sm mb-4">บริการตรวจเช็ค ทำความสะอาด ซ่อมแซม โดยผู้เชี่ยวชาญ อะไหล่แท้ มาตรฐานศูนย์บริการ</p>
-                <ul className="space-y-1.5">
-                  {['ตรวจเช็คและประเมินอาการฟรี', 'ซ่อมด่วน รวดเร็ว', 'รับประกันงานซ่อม'].map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-gray-700">
-                      <CheckIcon /> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex gap-5">
-              <div className="text-4xl shrink-0">💬</div>
-              <div>
-                <h3 className="font-bold text-[#283d6c] text-lg mb-2">ปรึกษาผู้เชี่ยวชาญ</h3>
-                <p className="text-gray-500 text-sm mb-4">ทีมผู้เชี่ยวชาญด้านการได้ยิน พร้อมให้คำแนะนำและประเมินการได้ยินอย่างมืออาชีพ</p>
-                <ul className="space-y-1.5">
-                  {['ประเมินการได้ยินเบื้องต้น', 'แนะนำเครื่องช่วยฟังที่เหมาะสม', 'บริการด้วยความใส่ใจ'].map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-gray-700">
-                      <CheckIcon /> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Signia / Brand Note */}
-      <section className="py-14 bg-[#283d6c]">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">เกี่ยวกับแบรนด์ Signia</h2>
-          <p className="text-blue-200 leading-relaxed text-sm sm:text-base">
-            สินค้าเครื่องช่วยฟังในแบรนด์ <strong className="text-white">SIEMENS</strong> ที่มีมานานกว่า 100 ปี และมีจำหน่ายกว่า 120 ประเทศทั่วโลก ได้เปลี่ยนชื่อใหม่เป็นแบรนด์ <strong className="text-white">Signia</strong> พร้อมกับแบรนด์ในเครือ AudioService, Rexton, A&amp;M, Audibene, HearUSA และ TruHearing ปัจจุบันได้ควบรวมกิจการกับเครื่องช่วยฟังแบรนด์ <strong className="text-white">WIDEX</strong> ส่งผลให้เป็น<strong className="text-white">บริษัทผลิตเครื่องช่วยฟังอันดับ 1 ใน 3 ของโลก</strong>
-          </p>
-        </div>
-      </section>
-
-      {/* Contact CTA */}
-      <section className="py-14 bg-white">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="text-2xl font-bold text-[#283d6c] mb-2">ไม่แน่ใจ? ปรึกษาเราก่อนได้เลย</h2>
-          <p className="text-gray-500 text-sm mb-6">
-            หากท่านไม่แน่ใจในการสั่งซื้อ สอบถามข้อมูลก่อนได้ที่ <strong className="text-[#283d6c]">0856633099</strong> ได้ทุกเวลา<br />
-            ร้านเปิดทำการ <strong>จันทร์–เสาร์ เวลา 9:00-16:30 น.</strong> โทรมานัดหมายก่อนจะได้รับความสะดวก
-          </p>
-          <p className="text-xs text-gray-400 italic">
-            "การใส่เครื่องช่วยฟัง ควรได้รับการแนะนำจากแพทย์หรือนักโสตสัมผัสวิทยา(audiologist)"
-          </p>
-          <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href="tel:0856633099"
-              className="inline-flex items-center justify-center gap-2 bg-[#283d6c] hover:bg-[#1e2e52] text-white font-semibold px-6 py-3 rounded-xl transition-colors"
-            >
-              <img src={phoneCall} alt="Phone" className='w-7 h-7 bg-white rounded-4xl'/> โทร 0856633099
-            </a>
-            <a
-              href="https://line.me/ti/p/~@kaew3699"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
-            >
-              <img src={line} alt="Line" className='w-7 h-7'/> Line: @kaew3699
-            </a>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
   );
 };

@@ -49,6 +49,7 @@ Success: new customers understand why a real self-adjustable hearing aid beats a
 - Name: **Hearing Gadget**. Thai-first copy; English for brand and model names.
 - Brands carried: Signia (primary), Akera; repair brands include Siemens and Rexton.
 - Professional advice disclaimer from the old store must stay: hearing aids should be fitted with advice from a doctor or audiologist.
+- **Visual preference (updated 2026-12-27):** the blue refinement still read as generic, so Home was redesigned in the **dear.co.th theme**: white ground, clinic blue `#1c75bc` headings and buttons, green `#7ebf42` accent (matches the Hearing Gadget ear logo; icons and marks only, never text), grey body text, pill buttons, soft white cards, centred titles with a short green rule, real product photos from the old LnwShop store. Take the theme only, never dear's photos, logo, copy or claims.
 
 ## Evidence on Hand
 

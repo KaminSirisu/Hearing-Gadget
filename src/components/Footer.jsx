@@ -1,53 +1,66 @@
-import VerticalLine from './VerticalLine.jsx';
-import line from "../assets/line.png";
-import gmail from "../assets/gmail.png";
-import phoneCall from "../assets/phone-call.png";
+import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import line from '../assets/line.png';
+
+const contactRow = 'flex min-h-11 items-center gap-2.5 hover:text-brand';
 
 const Footer = () => {
   return (
-    <div className="border border-t-neutral-200">
-        <div className='flex flex-col items-center gap-5 bg-white py-10'>
-            <div className='flex flex-row gap-10 text-[#283d6c] text-sm'>
-                <div className='flex flex-col gap-1'>
-                    <p className='font-bold'>Hearing Gadget</p>
-                    <p>ศูนย์จัดจำหน่ายและซ่อมเครื่องช่วยฟังแบรนด์ <br/> Signia, Akera, Siemens, Rextonฯ</p>
-                </div>
-                <VerticalLine className="h-28" />
-                <div className='flex flex-col gap-1'>
-                    <p className='font-bold'>ติดต่อ</p>
-                    <p className='flex'>
-                        <img className="w-5 h-5" src={phoneCall} alt="phone" />
-                        &nbsp;0856633099
-                    </p>
-                    <p className='flex'>
-                        <img className="w-5 h-5" src={line} alt="line" />
-                        &nbsp;@kaew3699
-                    </p>
-                    <p className='flex'>
-                        <img className="w-5 h-5" src={gmail} alt="gmail" />
-                        &nbsp;charoen239@gmail.com
-                    </p>
-                </div>
-                <VerticalLine className="h-28" />
-                <div className='flex flex-col gap-1'>
-                    <p className='font-bold'>ที่อยู่</p>
-                    <p>เลขที่ 48/175 ซอยนวมินทร์ 143 ถนนนวมินทร์ <br/> แขวงนวลจันทร์ <br/> เขตบึงกุ่ม <br/> กรุงเทพมหานคร 10230</p>
-                </div>
-                <VerticalLine className="h-28" />
-                <div className='flex flex-col gap-1'>
-                    <p className='font-bold'>เวลาทำการ</p>
-                    <p>จันทร์-เสาร์ 9:00-16:30 น.</p>
-                </div>
-            </div>
-           
-            
+    <footer className="border-t border-slate-200 bg-white">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-base text-brand-ink sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        <div>
+          <p className="text-lg font-bold">Hearing Gadget</p>
+          <p className="mt-2 text-slate-600">
+            ศูนย์จัดจำหน่ายและซ่อมเครื่องช่วยฟังแบรนด์ Signia, Akera, Siemens, Rexton ฯลฯ
+          </p>
         </div>
-        <div className='bg-[#283d6c] py-5 text-center'>
-            <h1 className='text-white text-xs'>Copyright © 2026 Hearing Gadget. All rights reserved.</h1>
-        </div>
-    </div>
-    
-  )
-}
 
-export default Footer
+        <div>
+          <p className="font-bold">ติดต่อ</p>
+          <ul className="mt-1">
+            <li>
+              <a href="tel:0856633099" className={contactRow}>
+                <Phone size={18} className="text-brand" aria-hidden="true" strokeWidth={1.75} />
+                085-663-3099
+              </a>
+            </li>
+            <li>
+              <a href="https://line.me/ti/p/~@kaew3699" target="_blank" rel="noopener noreferrer" className={contactRow}>
+                <img src={line} alt="" className="h-5 w-5" />
+                LINE: @kaew3699
+              </a>
+            </li>
+            <li>
+              <a href="mailto:charoen239@gmail.com" className={`${contactRow} break-all`}>
+                <Mail size={18} className="shrink-0 text-brand" aria-hidden="true" strokeWidth={1.75} />
+                charoen239@gmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="flex items-center gap-2 font-bold">
+            <MapPin size={18} className="text-brand" aria-hidden="true" strokeWidth={1.75} />
+            ที่อยู่
+          </p>
+          <p className="mt-2 text-slate-600">
+            เลขที่ 48/175 ซอยนวมินทร์ 143 ถนนนวมินทร์ แขวงนวลจันทร์ เขตบึงกุ่ม กรุงเทพมหานคร 10230
+          </p>
+        </div>
+
+        <div>
+          <p className="flex items-center gap-2 font-bold">
+            <Clock size={18} className="text-brand" aria-hidden="true" strokeWidth={1.75} />
+            เวลาทำการ
+          </p>
+          <p className="mt-2 text-slate-600">จันทร์–เสาร์ 9:00–16:30 น.</p>
+        </div>
+      </div>
+      <div className="bg-brand-ink px-5 py-5 text-center">
+        <p className="text-sm text-blue-100">Copyright © 2026 Hearing Gadget. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

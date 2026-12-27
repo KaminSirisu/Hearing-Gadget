@@ -11,6 +11,11 @@ import shopee from "./assets/Shopee.png";
 import signia from "./assets/signia.png";
 import heroBanner from "./assets/hero_banner.png";
 import productBanner from "./assets/Product-Banner.jpg";
+import heroDevices from "./assets/photos/hero-devices.jpg";
+import signiaFast from "./assets/photos/signia-fast.jpg";
+import signiaFun from "./assets/photos/signia-fun.jpg";
+import signiaRun from "./assets/photos/signia-run.jpg";
+import siemensPocket from "./assets/photos/siemens-pocket.jpg";
 
 
 export {
@@ -26,5 +31,10 @@ export {
     shopee,
     signia,
     heroBanner,
-    productBanner
+    productBanner,
+    heroDevices,
+    signiaFast,
+    signiaFun,
+    signiaRun,
+    siemensPocket
 }

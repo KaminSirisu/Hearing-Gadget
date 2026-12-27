@@ -2,11 +2,26 @@
 @theme {
   --font-sans: "Noto Sans Thai Looped", sans-serif;
   --font-heading: "Noto Sans Thai Variable", sans-serif;
+
+  /* Theme modelled on dear.co.th: white ground, clinic blue, fresh green accent */
+  --color-brand-ink: #17406a; /* deep blue for headings on white */
+  --color-brand: #1c75bc; /* action blue: buttons, links, large headings */
+  --color-brand-hover: #155e98;
+  --color-brand-soft: #eef6fc; /* pale blue section ground */
+  --color-accent: #7ebf42; /* green from the Hearing Gadget ear logo: icons and marks only, never text */
+  --color-accent-soft: #f2f8ec;
+  --color-body: #414a54; /* body text grey */
 }
 
 @layer base {
   body {
     font-weight: 400;
+    color: var(--color-body);
+  }
+
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-brand-ink);
   }
 
   h1,
