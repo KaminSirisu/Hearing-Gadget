@@ -52,24 +52,37 @@ const solutions = [
   'ผ่านการรับรองจาก อย. กระทรวงสาธารณสุข ให้นำเข้าเป็นเครื่องมือแพทย์',
 ];
 
+// Specs taken from each model's product page on the old hearinggadget.com store
 const products = [
   {
-    name: 'Signia Fast',
+    name: 'Signia Fast P',
     image: signiaFast,
-    tag: 'เหมาะสำหรับผู้เริ่มต้นใช้งาน',
-    features: ['เสียงพูดชัดเจนในทุกสถานการณ์', 'ปรับเสียงอัตโนมัติตามสภาพแวดล้อม', 'แบตเตอรี่ใช้งานได้นาน'],
+    tag: 'รุ่นเริ่มต้น ราคาคุ้มค่า',
+    features: [
+      'ระบบดิจิทัล แยกปรับเสียง 4 ช่วง',
+      'เลือกระดับความดังเองได้ 3 ระดับ',
+      'ตัดเสียงหวีด น้ำหนักเพียง 5.6 กรัม',
+    ],
   },
   {
-    name: 'Signia Fun',
+    name: 'Signia Fun P',
     image: signiaFun,
-    tag: 'เหมาะสำหรับการใช้งานในชีวิตประจำวัน',
-    features: ['ดีไซน์สวยงาม สวมใส่สบาย', 'เสียงเป็นธรรมชาติ ลดเสียงรบกวน', 'ใช้งานง่ายด้วยปุ่มควบคุม'],
+    tag: 'เสียงพูดชัดขึ้นจากรุ่น Fast P',
+    features: [
+      'ระบบดิจิทัล แยกปรับเสียง 6 ช่วง',
+      'เลือกระดับความดังเองได้ 4 ระดับ',
+      'ลดเสียงรบกวน เน้นเสียงพูด',
+    ],
   },
   {
-    name: 'Signia Run',
+    name: 'Signia Run P',
     image: signiaRun,
-    tag: 'เหมาะสำหรับผู้ที่ใช้ชีวิตแอคทีฟ',
-    features: ['ประสิทธิภาพสูงในทุกสภาพแวดล้อม', 'รองรับกิจกรรมที่หลากหลาย'],
+    tag: 'ปรับเสียงผ่านสมาร์ทโฟน',
+    features: [
+      'ระบบดิจิทัล แยกปรับเสียง 8 ช่วง',
+      'ปรับเสียงด้วยแอป TouchControl บนมือถือ',
+      'ไมโครโฟน 2 ตัว จับเสียงพูดได้ดี',
+    ],
   },
 ];
 
@@ -263,30 +276,40 @@ const Home = () => {
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <SectionTitle
             title="รุ่นยอดนิยมของเรา"
-            subtitle="เครื่องช่วยฟังแบบทัดหลังหูจาก Signia ช่างของเราช่วยเลือกรุ่นที่เหมาะกับระดับการได้ยินของคุณ"
+            subtitle="เครื่องช่วยฟังแบบทัดหลังหูจาก Signia ทั้ง 3 รุ่นเลือกระดับความดังได้เอง ช่างของเราช่วยเลือกรุ่นที่เหมาะกับการได้ยินของคุณ"
           />
 
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Facts shared by all 3 models, said once instead of on every card */}
+          <p className="mx-auto mt-6 flex w-fit flex-wrap justify-center gap-x-2 gap-y-1 rounded-2xl bg-white px-5 py-2.5 text-center text-sm text-brand-ink sm:rounded-full">
+            <span>
+              <span className="font-semibold">ทุกรุ่นเหมาะกับ</span> หูตึงเล็กน้อย &gt; ปานกลาง &gt; มาก
+            </span>
+            <span aria-hidden="true" className="text-slate-400">·</span>
+            <span>รับประกัน 1 ปี</span>
+            <span aria-hidden="true" className="text-slate-400">·</span>
+            <span>ผ่านการรับรอง อย.</span>
+          </p>
+
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p) => (
               <li key={p.name} className={`flex flex-col overflow-hidden rounded-3xl bg-white ${softShadow}`}>
-                <img
-                  src={p.image}
-                  alt={`เครื่องช่วยฟัง ${p.name} แบบทัดหลังหู`}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full bg-white object-cover sm:aspect-[5/6]"
-                />
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-2xl font-bold text-brand-ink">{p.name}</h3>
-                  <p className="mt-1 font-semibold text-brand">{p.tag}</p>
-                  <ul className="mt-4 space-y-2">
+                {/* Each photo is framed as its own 4:5 tile, so the different photo backgrounds read as the frame */}
+                <div className="px-5 pt-5">
+                  <img
+                    src={p.image}
+                    alt={`เครื่องช่วยฟัง ${p.name} แบบทัดหลังหู`}
+                    loading="lazy"
+                    className="mx-auto aspect-[4/5] h-60 rounded-2xl object-cover object-[30%_center]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-xl font-bold text-brand-ink">{p.name}</h3>
+                  <p className="mt-0.5 font-semibold text-brand">{p.tag}</p>
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-base leading-relaxed marker:text-accent">
                     {p.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-base leading-relaxed">
-                        <CircleCheck size={20} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-                        {f}
-                      </li>
+                      <li key={f}>{f}</li>
                     ))}
                   </ul>
-                  <p className="mt-auto pt-5 text-sm text-slate-600">รับประกัน 1 ปี · ผ่านการรับรอง อย.</p>
                 </div>
               </li>
             ))}
