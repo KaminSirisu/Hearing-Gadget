@@ -88,7 +88,7 @@ const services = [
     Icon: Wrench,
     title: 'บริการซ่อมเครื่องช่วยฟัง',
     text: 'ตรวจเช็ค ทำความสะอาด ซ่อมแซม โดยช่างผู้เชี่ยวชาญ อะไหล่แท้ รับซ่อมเครื่องแบบกล่องยี่ห้อ Siemens, Rexton, Akera',
-    items: ['ซ่อมเสร็จไว', 'อะไหล่แท้', 'รับประกันงานซ่อม'],
+    items: ['อะไหล่แท้', 'รับประกันงานซ่อม'],
   },
   {
     Icon: Stethoscope,
@@ -325,7 +325,7 @@ const Home = () => {
       <section className="bg-brand-soft py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <SectionTitle
-            title="รุ่นยอดนิยมของเรา"
+            title="รุ่นที่เราแนะนำ"
             subtitle="เครื่องช่วยฟังแบบทัดหลังหูจาก Signia ทั้ง 3 รุ่นเลือกระดับความดังได้เอง ช่างของเราช่วยเลือกรุ่นที่เหมาะกับการได้ยินของคุณ"
           />
 
@@ -474,7 +474,7 @@ const Home = () => {
 
           <p className="mx-auto mt-10 flex w-fit max-w-2xl items-start gap-2 text-left text-base text-slate-600">
             <Info size={20} strokeWidth={STROKE} className="mt-0.5 shrink-0" aria-hidden="true" />
-            ข้อมูลบนเว็บไซต์เป็นคำแนะนำเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์ หากมีอาการผิดปกติควรปรึกษาแพทย์
+            ข้อมูลบนเว็บไซต์เป็นคำแนะนำเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์ การเลือกและปรับเครื่องช่วยฟังควรได้รับคำแนะนำจากแพทย์หรือนักแก้ไขการได้ยิน
           </p>
         </div>
       </section>
