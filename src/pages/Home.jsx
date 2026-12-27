@@ -331,7 +331,7 @@ const Home = () => {
 
           {/* Shared by all 3 models, said once instead of on every card (warranty and อย. live in the proof strip) */}
           <p className="mx-auto mt-6 w-fit rounded-2xl bg-white px-5 py-2.5 text-center text-base text-brand-ink sm:rounded-full">
-            <span className="font-semibold">ทุกรุ่นเหมาะกับ</span> หูตึงเล็กน้อย &gt; ปานกลาง &gt; มาก
+            <span className="block font-semibold sm:inline">ทุกรุ่นเหมาะกับ</span> <span className="whitespace-nowrap">หูตึงเล็กน้อย &gt; ปานกลาง &gt; มาก</span>
           </p>
 
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -349,11 +349,22 @@ const Home = () => {
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-xl font-bold text-brand-ink">{p.name}</h3>
                   <p className="mt-0.5 font-semibold text-brand">{p.tag}</p>
-                  <ul className="mt-3 list-disc space-y-1 pl-5 text-base leading-relaxed marker:text-accent">
+                  <ul className="mt-3 mb-5 list-disc space-y-1 pl-5 text-base leading-relaxed marker:text-accent">
                     {p.features.map((f) => (
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
+                  {/* These 3 models aren't in the online store yet, so the card's next step is asking on LINE */}
+                  <a
+                    href={LINE_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-auto inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-base font-semibold text-brand-ink transition-colors hover:border-accent ${focusRing}`}
+                  >
+                    <img src={line} alt="" className="h-6 w-6" />
+                    สอบถามรุ่นนี้ทาง LINE
+                    <span className="sr-only">: {p.name} (เปิดในแอป LINE)</span>
+                  </a>
                 </div>
               </li>
             ))}
