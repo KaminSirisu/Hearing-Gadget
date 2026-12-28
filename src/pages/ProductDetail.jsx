@@ -28,8 +28,13 @@ const ProductDetail = () => {
     setSelectedPath(images[index].image_path);
   }
 
+  const pageTitle = `${name} | Hearing Gadget`;
+
   return (
     <div>
+      {/* React 19 moves this into <head> and removes it when leaving the page.
+          The description stays the site one from index.html: React would add a second tag, not replace it. */}
+      <title>{pageTitle}</title>
       {/* Header band in the /products style: pale blue fading to white behind the breadcrumb */}
       <div className="bg-gradient-to-b from-brand-soft to-white">
         <nav aria-label="breadcrumb" className="mx-auto max-w-6xl px-5 pt-6 pb-4 text-sm sm:px-6">
