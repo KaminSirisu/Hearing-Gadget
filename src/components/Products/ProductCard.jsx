@@ -29,7 +29,8 @@ const ProductCard = ({ product }) => {
                 )}
 
                 <div className="mt-5 flex grow flex-col gap-1">
-                    <h3 className="line-clamp-2 font-sans text-sm font-normal text-brand-ink" title={product.name}>
+                    {/* Up to 4 lines (the longest name needs 4 on phones): hearing-aid names end with the hearing-loss range (e.g. "หูตึงเล็กน้อย > ปานกลาง > มาก"), the part that tells models apart */}
+                    <h3 className="line-clamp-4 font-sans text-sm font-normal text-brand-ink" title={product.name}>
                         {product.name}
                     </h3>
                     <p className="mt-auto pt-2 text-center text-sm font-normal text-brand-ink tabular-nums">
