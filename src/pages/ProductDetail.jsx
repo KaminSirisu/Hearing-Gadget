@@ -4,7 +4,7 @@ import { getProductBySlug } from "../services/productService";
 import { getImageUrl } from "../services/storageService";
 import { formatPrice } from "../utils/formatPrice";
 import { shopee, lazada } from "../image.js";
-import { Expand, ExternalLink } from "lucide-react";
+import { Expand, ExternalLink, Info, Store } from "lucide-react";
 import ImageLightbox from "../components/Products/ImageLightbox.jsx";
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
@@ -152,6 +152,25 @@ const ProductDetail = () => {
             )}
           </div>
           )}
+
+          {/* Trust facts true for every product we sell (batteries too), worded as on /products and Home.
+              อย. and the 1-year warranty are hearing-aid-only, so they are left out until categories can say which is which. */}
+          <div className="mt-8 space-y-4 border-t border-slate-200 pt-6">
+            <p className="flex items-center gap-3 text-sm">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-soft">
+                <Store size={20} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block font-bold text-brand-ink">มีหน้าร้านจริง</span>
+                ซอยนวมินทร์ 143 กรุงเทพฯ
+              </span>
+            </p>
+            {/* Old-store disclaimer that PRODUCT.md says must stay, same sentence as Home */}
+            <p className="flex items-start gap-2 text-sm leading-relaxed text-slate-600">
+              <Info size={18} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden="true" />
+              ข้อมูลบนเว็บไซต์เป็นคำแนะนำเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์ การเลือกและปรับเครื่องช่วยฟังควรได้รับคำแนะนำจากแพทย์หรือนักแก้ไขการได้ยิน
+            </p>
+          </div>
         </div>
       </div>
 
