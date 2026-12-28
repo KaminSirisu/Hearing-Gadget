@@ -3,9 +3,11 @@ import { useLoaderData, Link, data, isRouteErrorResponse, useRouteError } from "
 import { getProductBySlug } from "../services/productService";
 import { getImageUrl } from "../services/storageService";
 import { formatPrice } from "../utils/formatPrice";
+import { parseDescription } from "../utils/parseDescription";
 import { shopee, lazada } from "../image.js";
 import { Expand, ExternalLink, Info, Store } from "lucide-react";
 import ImageLightbox from "../components/Products/ImageLightbox.jsx";
+import ProductDescription from "../components/Products/ProductDescription.jsx";
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
 const breadcrumbLink = `text-brand-hover underline-offset-4 hover:text-brand-ink hover:underline ${focusRing}`;
@@ -174,11 +176,11 @@ const ProductDetail = () => {
         </div>
       </div>
 
-      {/* Long text: kept to ~70 characters a line and 16px so it's easy to read */}
+      {/* The admin types plain text; parseDescription finds its headings and lists so it doesn't render as one block */}
       {description && (
         <section aria-labelledby="description-title" className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-6">
           <h2 id="description-title" className="text-lg font-bold text-brand-ink">รายละเอียดสินค้า</h2>
-          <p className="mt-4 max-w-[70ch] text-base leading-loose whitespace-pre-line text-pretty">{description}</p>
+          <ProductDescription blocks={parseDescription(description)} />
         </section>
       )}
     </div>
