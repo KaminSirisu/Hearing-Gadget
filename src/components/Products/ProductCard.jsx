@@ -23,16 +23,16 @@ const ProductCard = ({ product }) => {
                         className="aspect-square w-full object-contain"
                     />
                 ) : (
-                    <div className="flex aspect-square w-full items-center justify-center rounded-md bg-gray-100 text-sm text-gray-500">
+                    <div className="flex aspect-square w-full items-center justify-center rounded-md bg-gray-100 text-xs text-gray-500">
                         ยังไม่มีรูปสินค้า
                     </div>
                 )}
 
                 <div className="mt-5 flex grow flex-col gap-1">
-                    <h3 className="line-clamp-2 font-sans font-normal text-brand-ink" title={product.name}>
+                    <h3 className="line-clamp-2 font-sans text-sm font-normal text-brand-ink" title={product.name}>
                         {product.name}
                     </h3>
-                    <p className="mt-auto pt-2 text-center text-[15px] font-normal text-brand-ink tabular-nums">
+                    <p className="mt-auto pt-2 text-center text-sm font-normal text-brand-ink tabular-nums">
                         {formatPrice(product.price)}
                     </p>
                 </div>
