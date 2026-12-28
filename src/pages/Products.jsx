@@ -63,7 +63,7 @@ const Products = () => {
       ]
     })
   }
-  // Both Apply buttons write category and price together, so applying one never drops what's ticked/typed in the other
+  // The Apply button writes category and price together, so neither drops what was ticked/typed in the other
   function applyFilters() {
     updateSearch((params) => {
       params.delete('category');
@@ -107,6 +107,12 @@ const Products = () => {
 
   // Applied filters (from the URL, not the drafts): each ticked category, plus the price range as one
   const activeFilterCount = query.categoryIds.length + (query.minPrice !== null || query.maxPrice !== null ? 1 : 0);
+  // Drafts differ from what's applied in the URL → the Apply button turns on. Categories are compared sorted
+  // (tick order doesn't matter); prices as text, because the inputs hold strings and the URL values are numbers.
+  const hasPendingChanges =
+    [...selectedCategoryIds].sort().join() !== [...query.categoryIds].sort().join() ||
+    String(priceRange.min ?? '') !== String(query.minPrice ?? '') ||
+    String(priceRange.max ?? '') !== String(query.maxPrice ?? '');
   const totalPages = Math.ceil(totalCount / PRODUCTS_PER_PAGE);
   const from = (query.page - 1) * PRODUCTS_PER_PAGE + 1;
   const to = from + products.length - 1;
@@ -122,8 +128,8 @@ const Products = () => {
           onToggleCategory={toggleCategory}
           onPriceRangeChange={onPriceRangeChange}
           onClearAll={onClearAll}
-          onApplyPrice={applyFilters}
-          onApplyCategories={applyFilters}
+          onApply={applyFilters}
+          hasPendingChanges={hasPendingChanges}
           activeFilterCount={activeFilterCount}
         />
         <div aria-busy={isUpdating} className={`transition-opacity ${isUpdating ? 'opacity-50' : ''}`}>

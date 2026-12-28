@@ -2,16 +2,17 @@ import { useState } from "react";
 import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
-const applyButton = `w-full min-h-11 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
+// Greyed out (but still readable for older eyes) while there is nothing new to apply
+const applyButton = `w-full min-h-11 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors enabled:hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600 ${focusRing}`;
 const priceInput = 'w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-base text-brand-ink tabular-nums placeholder:text-slate-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
 
-const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, priceRange, onPriceRangeChange, onClearAll, onApplyPrice, onApplyCategories, activeFilterCount }) => {
+const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, priceRange, onPriceRangeChange, onClearAll, onApply, hasPendingChanges, activeFilterCount }) => {
     // Phones only: the panel is folded behind a button so products show first. Desktop always shows it.
     const [isOpen, setIsOpen] = useState(false);
 
     // Phones: fold the panel after applying, so the results move up into view instead of staying under the open panel.
     // (Desktop ignores isOpen: the panel is always shown there.)
-    function applyAndClose(onApply) {
+    function applyAndClose() {
         onApply();
         setIsOpen(false);
     }
@@ -77,9 +78,6 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                             </li>
                         ))}
                     </ul>
-                    <button type="button" onClick={() => applyAndClose(onApplyCategories)} className={applyButton}>
-                        ใช้ตัวกรองหมวดหมู่
-                    </button>
                 </fieldset>
 
                 <fieldset className="space-y-4 px-5 py-5">
@@ -107,10 +105,14 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                             className={priceInput}
                         />
                     </div>
-                    <button type="button" onClick={() => applyAndClose(onApplyPrice)} className={applyButton}>
-                        ใช้ช่วงราคานี้
-                    </button>
                 </fieldset>
+
+                {/* One button applies categories and price together, so nothing changes until the user means it */}
+                <div className="px-5 py-5">
+                    <button type="button" onClick={applyAndClose} disabled={!hasPendingChanges} className={applyButton}>
+                        แสดงผล
+                    </button>
+                </div>
             </div>
         </aside>
     )
