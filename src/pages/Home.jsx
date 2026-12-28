@@ -378,7 +378,7 @@ const Home = () => {
                     src={p.image}
                     alt={`เครื่องช่วยฟัง ${p.name} แบบทัดหลังหู`}
                     loading="lazy"
-                    className="mx-auto aspect-[4/5] h-60 rounded-2xl object-cover object-[30%_center]"
+                    className="mx-auto aspect-4/5 h-60 rounded-2xl object-cover object-[30%_center]"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">

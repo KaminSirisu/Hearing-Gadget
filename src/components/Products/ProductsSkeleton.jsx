@@ -1,36 +1,31 @@
-import React from 'react'
-
-const ProductsSkeleton = ({ count=16 }) => {
+// Mirrors the real page: header, sidebar (desktop) / filter button (phone), toolbar, card grid, facts strip
+const ProductsSkeleton = ({ count = 9 }) => {
   return (
-    <div className="mt-2">
-      {/* Hero banner placeholder */}
-      <div className="h-55 w-full animate-pulse bg-gray-200 mb-5" />
+    <div aria-hidden="true">
+      <div className="bg-gradient-to-b from-brand-soft to-white">
+        <div className="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-6 lg:pt-14 lg:pb-10">
+          <div className="h-10 w-56 animate-pulse rounded-lg bg-slate-200" />
+          <div className="mt-4 h-1 w-14 rounded-full bg-slate-200" />
+          <div className="mt-5 h-6 w-full max-w-xl animate-pulse rounded bg-slate-200" />
+          <div className="mt-3 h-5 w-64 animate-pulse rounded bg-slate-200" />
+        </div>
+      </div>
 
-      <div className="flex gap-5">
-        {/* Filter sidebar placeholder */}
-        <div className="h-96 w-64 shrink-0 animate-pulse rounded-lg bg-gray-200" />
+      <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 lg:grid lg:grid-cols-[17.5rem_1fr] lg:gap-8">
+        <div className="h-12 animate-pulse rounded-2xl bg-slate-200 lg:h-96 lg:rounded-3xl" />
 
-        <div className="flex-1">
-          {/* Toolbar placeholder */}
-          <div className="flex justify-between items-center mb-4">
-            <div className="h-5 w-32 animate-pulse rounded bg-gray-200" />
-            <div className="h-9 w-40 animate-pulse rounded bg-gray-200" />
+        <div>
+          <div className="flex items-center justify-between py-5 lg:pt-0">
+            <div className="h-6 w-24 animate-pulse rounded bg-slate-200" />
+            <div className="h-11 w-48 animate-pulse rounded-full bg-slate-200" />
           </div>
-
-          {/* Product card placeholders */}
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
             {Array.from({ length: count }).map((_, index) => (
-              <div
-                key={index}
-                className="h-60 animate-pulse rounded-lg bg-gray-200"
-              />
+              <div key={index} className="aspect-[3/4] animate-pulse rounded-lg bg-slate-200" />
             ))}
           </div>
         </div>
       </div>
-
-      {/* Feature banner placeholder */}
-      <div className="h-24 w-full animate-pulse rounded-lg bg-gray-200 mt-5" />
     </div>
   )
 }
