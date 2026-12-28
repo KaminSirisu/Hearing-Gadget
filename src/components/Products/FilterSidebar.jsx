@@ -5,9 +5,16 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 const applyButton = `w-full min-h-11 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
 const priceInput = 'w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-base text-brand-ink tabular-nums placeholder:text-slate-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
 
-const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, priceRange, onPriceRangeChange, onClearAll, onApplyPrice, onApplyCategories }) => {
+const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, priceRange, onPriceRangeChange, onClearAll, onApplyPrice, onApplyCategories, activeFilterCount }) => {
     // Phones only: the panel is folded behind a button so products show first. Desktop always shows it.
     const [isOpen, setIsOpen] = useState(false);
+
+    // Phones: fold the panel after applying, so the results move up into view instead of staying under the open panel.
+    // (Desktop ignores isOpen: the panel is always shown there.)
+    function applyAndClose(onApply) {
+        onApply();
+        setIsOpen(false);
+    }
 
     return (
         <aside aria-label="ตัวกรองสินค้า" className="lg:self-start">
@@ -21,6 +28,15 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                 <span className="flex items-center gap-2.5">
                     <SlidersHorizontal size={20} strokeWidth={1.75} className="text-brand" aria-hidden="true" />
                     ตัวกรองสินค้า
+                    {/* While the panel is folded, this is the only sign that filters are on */}
+                    {activeFilterCount > 0 && (
+                        <>
+                            <span aria-hidden="true" className="grid h-6 min-w-6 place-items-center rounded-full bg-brand px-1.5 text-xs text-white tabular-nums">
+                                {activeFilterCount}
+                            </span>
+                            <span className="sr-only">(ใช้อยู่ {activeFilterCount} ตัวกรอง)</span>
+                        </>
+                    )}
                 </span>
                 <ChevronDown size={20} strokeWidth={1.75} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
@@ -61,7 +77,7 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                             </li>
                         ))}
                     </ul>
-                    <button type="button" onClick={onApplyCategories} className={applyButton}>
+                    <button type="button" onClick={() => applyAndClose(onApplyCategories)} className={applyButton}>
                         ใช้ตัวกรองหมวดหมู่
                     </button>
                 </fieldset>
@@ -91,7 +107,7 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                             className={priceInput}
                         />
                     </div>
-                    <button type="button" onClick={onApplyPrice} className={applyButton}>
+                    <button type="button" onClick={() => applyAndClose(onApplyPrice)} className={applyButton}>
                         ใช้ช่วงราคานี้
                     </button>
                 </fieldset>
