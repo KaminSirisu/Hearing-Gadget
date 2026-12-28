@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { getImageUrl } from "../../services/storageService";
 import { formatPrice } from "../../utils/formatPrice.js";
+import { getCoverImage } from "../../utils/getCoverImage.js";
 
 const ProductCard = ({ product }) => {
-    const image = product.product_images.find(img => img.display_order === 1);
+    const image = getCoverImage(product.product_images);
     const imageUrl = image ? getImageUrl(image.image_path) : null;
 
     return (
