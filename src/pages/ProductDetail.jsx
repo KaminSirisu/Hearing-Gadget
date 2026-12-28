@@ -4,11 +4,14 @@ import { getProductBySlug } from "../services/productService";
 import { getImageUrl } from "../services/storageService";
 import { formatPrice } from "../utils/formatPrice";
 import { shopee, lazada } from "../image.js";
-import { Expand } from "lucide-react";
+import { Expand, ExternalLink } from "lucide-react";
 import ImageLightbox from "../components/Products/ImageLightbox.jsx";
 
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+const breadcrumbLink = `text-brand-hover underline-offset-4 hover:text-brand-ink hover:underline ${focusRing}`;
+
 const ProductDetail = () => {
-  const { name, price, description, categories, product_images, shopee_url, lazada_url } = useLoaderData();
+  const { name, price, description, category_id, categories, product_images, shopee_url, lazada_url } = useLoaderData();
 
   // Sorted by display_order, but selected by image_path: display_order can have gaps or
   // repeats after images are deleted, image_path is always unique.
@@ -26,16 +29,27 @@ const ProductDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-6xl mx-auto px-6 py-6 text-sm text-neutral-500">
-        <Link to="/" className="hover:underline">หน้าแรก</Link>
-        <span> {'>'} </span>
-        <Link to="/products" className="hover:underline">สินค้า</Link>
-        <span> {'>'} </span>
-        <span className="text-neutral-800 font-medium">{name}</span>
+    <div>
+      {/* Header band in the /products style: pale blue fading to white behind the breadcrumb */}
+      <div className="bg-gradient-to-b from-brand-soft to-white">
+        <nav aria-label="breadcrumb" className="mx-auto max-w-6xl px-5 pt-6 pb-4 text-sm sm:px-6">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <li><Link to="/" className={breadcrumbLink}>หน้าแรก</Link></li>
+            <li aria-hidden="true" className="text-slate-400">›</li>
+            <li><Link to="/products" className={breadcrumbLink}>สินค้าทั้งหมด</Link></li>
+            {categories?.name && (
+              <>
+                <li aria-hidden="true" className="text-slate-400">›</li>
+                <li><Link to={`/products?category=${category_id}`} className={breadcrumbLink}>{categories.name}</Link></li>
+              </>
+            )}
+            <li aria-hidden="true" className="text-slate-400">›</li>
+            <li aria-current="page" className="line-clamp-1 max-w-full text-brand-ink">{name}</li>
+          </ol>
+        </nav>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 pt-4 sm:px-6 md:grid-cols-2 md:gap-10">
         {/* Gallery */}
         {/* Phones: thumbnails in a row under the image, scrolling sideways.
             Desktop (md+): a column on the left showing 5 thumbnails plus half of the 6th,
@@ -56,8 +70,8 @@ const ProductDetail = () => {
                       onClick={() => setSelectedPath(image.image_path)}
                       aria-label={`ดูรูปที่ ${index + 1} จาก ${images.length}`}
                       aria-current={isSelected ? 'true' : undefined}
-                      className={`block h-16 w-16 overflow-hidden rounded-md border bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
-                        ${isSelected ? 'border-2 border-blue-500' : 'border-gray-200 hover:border-gray-400'}
+                      className={`block h-16 w-16 overflow-hidden rounded-lg border bg-white ${focusRing}
+                        ${isSelected ? 'border-2 border-brand' : 'border-slate-200 hover:border-slate-400'}
                       `}
                     >
                       <img src={getImageUrl(image.image_path)} alt="" className="h-full w-full object-cover" />
@@ -67,26 +81,26 @@ const ProductDetail = () => {
               })}
             </ul>
           )}
-          <div className="flex min-w-0 flex-1 items-center justify-center rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <div className="flex min-w-0 flex-1 items-center justify-center rounded-2xl border border-slate-200 bg-white p-6">
             {selectedImage ? (
               <button
                 type="button"
                 onClick={() => setLightboxIndex(images.indexOf(selectedImage))}
                 aria-label={`ขยายรูป ${name}`}
-                className="group relative block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                className="group relative block w-full cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               >
                 <img
                   src={getImageUrl(selectedImage.image_path)}
                   alt=""
-                  className="h-96 w-full object-contain"
+                  className="h-80 w-full object-contain sm:h-96"
                 />
                 {/* Tells people the image can be enlarged */}
-                <span className="absolute right-0 bottom-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-neutral-700 shadow ring-1 ring-gray-200 transition-colors group-hover:bg-blue-50 group-hover:text-blue-600" aria-hidden="true">
+                <span className="absolute right-0 bottom-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-ink shadow ring-1 ring-slate-200 transition-colors group-hover:bg-brand-soft group-hover:text-brand" aria-hidden="true">
                   <Expand size={18} />
                 </span>
               </button>
             ) : (
-              <p className="flex h-96 items-center text-neutral-500">ยังไม่มีรูปสินค้า</p>
+              <p className="flex h-80 items-center text-sm text-slate-500 sm:h-96">ยังไม่มีรูปสินค้า</p>
             )}
           </div>
           <ImageLightbox
@@ -98,27 +112,25 @@ const ProductDetail = () => {
           />
         </div>
 
-        {/* Info */}
-        <div className="space-y-4">
-          {categories?.name && (
-            <span className="inline-block bg-blue-50 text-blue-600 text-xs font-medium px-3 py-1.5 rounded-full">
-              {categories.name}
-            </span>
-          )}
-          <h1 className="text-3xl font-bold text-neutral-800">{name}</h1>
-          <p className="text-2xl font-bold text-blue-600">{formatPrice(price)}</p>
+        {/* Info: name in the /products title style, then price */}
+        <div>
+          <h1 className="text-xl leading-snug font-bold text-balance text-brand-ink sm:text-2xl">{name}</h1>
+          <span aria-hidden="true" className="mt-4 block h-1 w-14 rounded-full bg-accent" />
+          <p className="mt-5 text-2xl font-semibold text-brand-ink tabular-nums">{formatPrice(price)}</p>
 
           {/* Admin saves an empty string when there's no link: only show the shops that have one */}
           {(shopee_url || lazada_url) && (
-          <div className="flex flex-col gap-3 pt-4">
+          <div className="mt-6 grid gap-2 sm:flex">
             {shopee_url && (
             <a
               href={shopee_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl transition-colors"
+              className={`inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-base font-semibold whitespace-nowrap text-brand-ink transition-colors hover:border-brand ${focusRing}`}
             >
-              <img src={shopee} alt="Shopee" className="w-6 h-6" /> ซื้อที่ Shopee
+              <img src={shopee} alt="" className="h-6 w-6 rounded object-contain" /> ซื้อที่ Shopee
+              <ExternalLink size={16} aria-hidden="true" strokeWidth={1.75} className="shrink-0" />
+              <span className="sr-only">(เปิดในแท็บใหม่)</span>
             </a>
             )}
             {lazada_url && (
@@ -126,9 +138,11 @@ const ProductDetail = () => {
               href={lazada_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 bg-[#283d6c] hover:bg-[#1e2e52] text-white font-bold px-6 py-3 rounded-xl transition-colors"
+              className={`inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-base font-semibold whitespace-nowrap text-brand-ink transition-colors hover:border-brand ${focusRing}`}
             >
-              <img src={lazada} alt="Lazada" className="w-6 h-6 rounded-md" /> ซื้อที่ Lazada
+              <img src={lazada} alt="" className="h-6 w-6 rounded object-contain" /> ซื้อที่ Lazada
+              <ExternalLink size={16} aria-hidden="true" strokeWidth={1.75} className="shrink-0" />
+              <span className="sr-only">(เปิดในแท็บใหม่)</span>
             </a>
             )}
           </div>
@@ -136,10 +150,13 @@ const ProductDetail = () => {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        <h2 className="text-lg font-bold text-neutral-800 mb-3">รายละเอียด</h2>
-        <p className="text-neutral-600 leading-relaxed whitespace-pre-line">{description}</p>
-      </div>
+      {/* Long text: kept to ~70 characters a line and 16px so it's easy to read */}
+      {description && (
+        <section aria-labelledby="description-title" className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-6">
+          <h2 id="description-title" className="text-lg font-bold text-brand-ink">รายละเอียดสินค้า</h2>
+          <p className="mt-4 max-w-[70ch] text-base leading-loose whitespace-pre-line text-pretty">{description}</p>
+        </section>
+      )}
     </div>
   )
 }
