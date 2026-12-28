@@ -9,6 +9,7 @@ export async function getProducts() {
             *,
             categories(name),
             product_images(
+                id,
                 image_path,
                 display_order
             )
@@ -26,6 +27,7 @@ export async function getProduct(id) {
             *,
             categories(name),
             product_images(
+                id,
                 image_path,
                 display_order
             )

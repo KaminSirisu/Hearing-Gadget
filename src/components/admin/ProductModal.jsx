@@ -1,10 +1,24 @@
 import { useEffect, useState, useRef } from 'react';
-import { ImagePlus } from 'lucide-react';
+import { ImagePlus, X, Undo2 } from 'lucide-react';
 import { useFetcher } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import Modal, { useModal } from '../Modal';
 import { getImageUrl } from '../../services/storageService';
 import { slugify } from '../../utils/slugify';
+
+// X in an image's corner: shown on hover, and on keyboard focus so it works without a mouse
+function ImageRemoveButton({ label, onClick }) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            aria-label={label}
+            className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity hover:bg-red-600 focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white group-hover:opacity-100"
+        >
+            <X size={16} aria-hidden="true" />
+        </button>
+    );
+}
 
 // Inner form — consumes ModalContext to get onClose without prop drilling
 function ProductForm({ product, categories }) {
@@ -13,8 +27,10 @@ function ProductForm({ product, categories }) {
 
     const fileInputRef = useRef(null);
 
-    // Only the images picked in this session; saved images come from the product itself
-    const [ newPreviews, setNewPreviews ] = useState([]);
+    // Images picked in this session ({ file, url }); saved images come from the product itself
+    const [ newImages, setNewImages ] = useState([]);
+    // Saved images marked with X: deleted only when Save is pressed, Cancel keeps them
+    const [ removedIds, setRemovedIds ] = useState([]);
     // New products: the slug follows the name until the admin types their own
     const [ slugEdited, setSlugEdited ] = useState(false);
     const [ formData, setFormData ] = useState({
@@ -55,7 +71,8 @@ function ProductForm({ product, categories }) {
                 lazada_url: ''
             });
         }
-        setNewPreviews([]);
+        setNewImages([]);
+        setRemovedIds([]);
         // Existing products keep their saved address, so renaming doesn't break links
         setSlugEdited(Boolean(product));
     }, [product]);
@@ -98,7 +115,22 @@ function ProductForm({ product, categories }) {
             return;
         };
 
-        setNewPreviews(files.map((file) => URL.createObjectURL(file)));
+        setNewImages(files.map((file) => ({ file, url: URL.createObjectURL(file) })));
+    }
+
+    function toggleRemoved(id) {
+        setRemovedIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
+    }
+
+    // A file input's list can't be edited directly, so rebuild it without the removed file
+    function removeNewImage(url) {
+        const remaining = newImages.filter((image) => image.url !== url);
+        const transfer = new DataTransfer();
+        remaining.forEach((image) => transfer.items.add(image.file));
+        fileInputRef.current.files = transfer.files;
+
+        URL.revokeObjectURL(url);
+        setNewImages(remaining);
     }
 
     const savedImages = [...(product?.product_images || [])].sort((a, b) => a.display_order - b.display_order);
@@ -114,6 +146,9 @@ function ProductForm({ product, categories }) {
             <input type="hidden" name="intent" value={product ? 'update' : 'create'} />
             {product && <input type="hidden" name="id" value={product.id} />}
             {product && <input type="hidden" name="next_display_order" value={nextDisplayOrder} />}
+            {removedIds.map((id) => (
+                <input key={id} type="hidden" name="remove_image_ids" value={id} />
+            ))}
 
             {/* Product Name */}
             <div>
@@ -262,28 +297,58 @@ function ProductForm({ product, categories }) {
                     <ImagePlus size={15} />
                     Choose Image
                 </button>
-                {(savedImages.length > 0 || newPreviews.length > 0) && (
+                {(savedImages.length > 0 || newImages.length > 0) && (
                     <div className="mt-3 flex flex-wrap gap-2">
-                        {savedImages.map((image) => (
-                            <img
-                                key={image.image_path}
-                                src={getImageUrl(image.image_path)}
-                                alt="Saved product image"
-                                className="h-28 w-28 rounded-lg border border-gray-200 object-cover"
-                            />
-                        ))}
+                        {savedImages.map((image, index) => {
+                            const isRemoved = removedIds.includes(image.id);
+
+                            return (
+                                <div key={image.id} className="group relative">
+                                    <img
+                                        src={getImageUrl(image.image_path)}
+                                        alt={`Saved image ${index + 1}`}
+                                        className={`h-28 w-28 rounded-lg border border-gray-200 object-cover transition-opacity ${isRemoved ? 'opacity-30 grayscale' : ''}`}
+                                    />
+                                    {isRemoved ? (
+                                        // Marked for removal: Undo stays visible so it's clear what Save will do
+                                        <button
+                                            type="button"
+                                            onClick={() => toggleRemoved(image.id)}
+                                            className="absolute inset-0 m-auto flex h-8 w-fit items-center gap-1 rounded-full bg-white px-3 text-xs font-medium text-gray-700 shadow ring-1 ring-gray-200 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                        >
+                                            <Undo2 size={14} aria-hidden="true" />
+                                            Undo
+                                        </button>
+                                    ) : (
+                                        <ImageRemoveButton
+                                            label={`Remove saved image ${index + 1}`}
+                                            onClick={() => toggleRemoved(image.id)}
+                                        />
+                                    )}
+                                </div>
+                            );
+                        })}
                         {/* Picked but not saved yet: added after the saved images on Save */}
-                        {newPreviews.map((src) => (
-                            <div key={src} className="relative">
+                        {newImages.map((image, index) => (
+                            <div key={image.url} className="group relative">
                                 <img
-                                    src={src}
-                                    alt="New image, not saved yet"
+                                    src={image.url}
+                                    alt={`New image ${index + 1}, not saved yet`}
                                     className="h-28 w-28 rounded-lg border-2 border-blue-400 object-cover"
                                 />
                                 <span className="absolute left-1 top-1 rounded bg-blue-600 px-1.5 py-0.5 text-xs font-medium text-white">New</span>
+                                <ImageRemoveButton
+                                    label={`Remove new image ${index + 1}`}
+                                    onClick={() => removeNewImage(image.url)}
+                                />
                             </div>
                         ))}
                     </div>
+                )}
+                {removedIds.length > 0 && (
+                    <p className="mt-2 text-xs text-red-600">
+                        {removedIds.length} image{removedIds.length > 1 ? 's' : ''} will be deleted when you press Save.
+                    </p>
                 )}
             </div>
 

@@ -45,6 +45,24 @@ export async function updateProductImage(productId, imagePath) {
     return data;
 }
 
+// Deletes the chosen image rows and returns their storage paths.
+// .select() returns what was really deleted, so a blocked delete (RLS) shows up as fewer rows.
+export async function deleteProductImagesByIds(ids) {
+    const { data, error } = await supabase
+        .from("product_images")
+        .delete()
+        .in("id", ids)
+        .select("image_path");
+
+    if (error) throw error;
+
+    if (data.length !== ids.length) {
+        throw new Error(`Deleted ${data.length} of ${ids.length} images. Check the product_images DELETE policy.`);
+    }
+
+    return data.map((row) => row.image_path);
+}
+
 export async function deleteProductImage(productId) {
     const { error } = await supabase
         .from("product_images")
