@@ -10,7 +10,7 @@ import AdminProductPage, { actionProducts, loaderProducts } from "./pages/admin/
 import AdminCategoriesPage, { actionCategories, loaderCategories } from "./pages/admin/AdminCategoriesPage.jsx";
 import AdminLayout from "./layouts/AdminLayout.jsx";
 import AdminSettingPage, { actionSettings, loaderSettings } from "./pages/admin/AdminSettingPage.jsx";
-import UserLayout from "./layouts/userLayout.jsx";
+import UserLayout from "./layouts/UserLayout.jsx";
 import Error from "./pages/Error.jsx";
 import { Bounce, ToastContainer } from "react-toastify";
 import ProductDetail, { loaderProductDetail } from "./pages/ProductDetail.jsx";
