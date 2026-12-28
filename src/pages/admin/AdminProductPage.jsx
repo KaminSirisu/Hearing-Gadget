@@ -107,7 +107,7 @@ const AdminProductPage = () => {
       header: 'Category',
       render: (product) => (
         
-        <span className="text-sm text-gray-600">{product.categories?.name}</span>
+        <span className="block w-30 text-sm text-gray-600">{product.categories?.name}</span>
       ),
     },
     {
