@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getPageNumbers } from "../../utils/getPageNumbers.js";
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
-const pageBox = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-base tabular-nums';
+const pageBox = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-sm tabular-nums';
 
 // Real links (not buttons): each page has its own URL, so Back, bookmarks and Google all work
 const Pagination = ({ currentPage, totalPages, getPageHref }) => {

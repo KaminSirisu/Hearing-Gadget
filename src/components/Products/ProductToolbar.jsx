@@ -1,7 +1,7 @@
 const ProductToolbar = ({ from, to, total, sortOptions, sortValue, onSortChange }) => {
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 py-5 lg:pt-0">
-            <p className="text-base tabular-nums" aria-live="polite">
+            <p className="text-sm tabular-nums" aria-live="polite">
                 {total === 0 ? (
                     'ไม่พบสินค้า'
                 ) : (
@@ -12,7 +12,7 @@ const ProductToolbar = ({ from, to, total, sortOptions, sortValue, onSortChange 
                 )}
             </p>
             <div className="flex items-center gap-2">
-                <label htmlFor="product-sort" className="text-base">เรียงสินค้าตาม</label>
+                <label htmlFor="product-sort" className="text-sm">เรียงสินค้าตาม</label>
                 <select
                     id="product-sort"
                     value={sortValue}

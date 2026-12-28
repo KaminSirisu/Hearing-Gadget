@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
-const applyButton = `w-full min-h-11 rounded-full bg-brand px-5 py-2.5 text-base font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
+const applyButton = `w-full min-h-11 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
 const priceInput = 'w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-base text-brand-ink tabular-nums placeholder:text-slate-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
 
 const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, priceRange, onPriceRangeChange, onClearAll, onApplyPrice, onApplyCategories }) => {
@@ -16,7 +16,7 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                 onClick={() => setIsOpen((open) => !open)}
                 aria-expanded={isOpen}
                 aria-controls="product-filters"
-                className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-brand-ink lg:hidden ${focusRing}`}
+                className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-brand-ink lg:hidden ${focusRing}`}
             >
                 <span className="flex items-center gap-2.5">
                     <SlidersHorizontal size={20} strokeWidth={1.75} className="text-brand" aria-hidden="true" />
@@ -30,11 +30,11 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                 className={`${isOpen ? 'block' : 'hidden'} mt-3 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white lg:mt-0 lg:block`}
             >
                 <div className="flex items-center justify-between px-5 py-4">
-                    <h2 className="text-lg font-bold whitespace-nowrap text-brand-ink">ตัวกรองสินค้า</h2>
+                    <h2 className="text-base font-bold whitespace-nowrap text-brand-ink">ตัวกรองสินค้า</h2>
                     <button
                         type="button"
                         onClick={onClearAll}
-                        className={`flex min-h-11 items-center gap-1.5 rounded-full px-2 text-base font-semibold whitespace-nowrap text-brand hover:text-brand-hover ${focusRing}`}
+                        className={`flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold whitespace-nowrap text-brand hover:text-brand-hover ${focusRing}`}
                     >
                         <RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />
                         ล้างทั้งหมด
@@ -47,7 +47,7 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                         {categories.map((category) => (
                             <li key={category.id}>
                                 {/* The label wraps the checkbox, so the whole row is the tap target */}
-                                <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base">
+                                <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
                                     <input
                                         type="checkbox"
                                         checked={selectedCategoryIds.includes(category.id)}
@@ -79,7 +79,7 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                             value={priceRange.min ?? ''}
                             className={priceInput}
                         />
-                        <span className="text-base" aria-hidden="true">ถึง</span>
+                        <span className="text-sm" aria-hidden="true">ถึง</span>
                         <input
                             type="number"
                             inputMode="numeric"

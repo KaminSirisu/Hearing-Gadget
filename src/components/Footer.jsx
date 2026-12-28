@@ -6,9 +6,9 @@ const contactRow = 'flex min-h-11 items-center gap-2.5 hover:text-brand';
 const Footer = () => {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-base text-brand-ink sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-sm text-brand-ink sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
-          <p className="text-lg font-bold">Hearing Gadget</p>
+          <p className="text-base font-bold">Hearing Gadget</p>
           <p className="mt-2 text-slate-600">
             ศูนย์จัดจำหน่ายและซ่อมเครื่องช่วยฟังแบรนด์ Signia, Akera, Siemens, Rexton ฯลฯ
           </p>
@@ -57,7 +57,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="bg-brand-ink px-5 py-5 text-center">
-        <p className="text-sm text-balance text-blue-100">Copyright © 2026 Hearing Gadget. All rights reserved.</p>
+        <p className="text-xs text-balance text-blue-100">Copyright © 2026 Hearing Gadget. All rights reserved.</p>
       </div>
     </footer>
   );
