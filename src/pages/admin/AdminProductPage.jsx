@@ -8,7 +8,7 @@ import Table from '../../components/Table.jsx';
 import { getProducts, getProduct, createProduct, updateProduct, deleteProduct } from '../../services/productService.js';
 import { getCategories } from '../../services/categoryService.js';
 import { uploadProductImage, getImageUrl, deleteProductImageFromStorage } from '../../services/storageService.js';
-import { createProductImage, deleteProductImage } from '../../services/productImageService.js';
+import { createProductImage, deleteProductImage, deleteProductImagesByIds } from '../../services/productImageService.js';
 
 const AdminProductPage = () => {
   const [ openModal, setOpenModal ] = useState(false);
@@ -342,25 +342,27 @@ export const actionProducts = async ({ request }) => {
         (image) => image instanceof File && image.size > 0
       )
 
-      if (validImages.length > 0) {
-        const oldImagePaths = formData.getAll('old_image_paths');
-
-        if (oldImagePaths.length > 0) {
-          for (const path of oldImagePaths) {
-            await deleteProductImageFromStorage(path);
-          }
-          await deleteProductImage(id);
+      // Images the admin marked with X. Rows go first: only files of rows that were really
+      // deleted are removed from storage, so a failed delete never leaves a broken image.
+      const removeImageIds = formData.getAll('remove_image_ids');
+      if (removeImageIds.length > 0) {
+        const removedPaths = await deleteProductImagesByIds(removeImageIds);
+        for (const path of removedPaths) {
+          await deleteProductImageFromStorage(path);
         }
+      }
 
-        for (const [index, image] of validImages.entries()) {
-          const imagePath = await uploadProductImage(image);
+      // New images are added after the existing ones (old images are removed one by one, not replaced)
+      const nextOrder = Number(formData.get('next_display_order')) || 1;
 
-          await createProductImage({
-            product_id: id,
-            image_path: imagePath,
-            display_order: index + 1,
-          });
-        }
+      for (const [index, image] of validImages.entries()) {
+        const imagePath = await uploadProductImage(image);
+
+        await createProductImage({
+          product_id: id,
+          image_path: imagePath,
+          display_order: nextOrder + index,
+        });
       }
       toast.success("Updated Product successfully!");
       return { success: true };
@@ -368,7 +370,7 @@ export const actionProducts = async ({ request }) => {
       console.error("Update product failed:", error);
 
       if (updated) {
-        toast.warning('Product updated, but some images failed to upload. Edit the product to re-upload them.');
+        toast.warning('Product updated, but some image changes failed. Open the product again to check its images.');
         return { success: true };
       }
       toast.error(slugErrorMessage(error) ?? "Failed to update product. Please try again.");

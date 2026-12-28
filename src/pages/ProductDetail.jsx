@@ -4,13 +4,26 @@ import { getProductBySlug } from "../services/productService";
 import { getImageUrl } from "../services/storageService";
 import { formatPrice } from "../utils/formatPrice";
 import { shopee, lazada } from "../image.js";
+import { Expand } from "lucide-react";
+import ImageLightbox from "../components/Products/ImageLightbox.jsx";
 
 const ProductDetail = () => {
   const { name, price, description, categories, product_images, shopee_url, lazada_url } = useLoaderData();
 
-  const [ selectedDisplayOrder, setSelectedDisplayOrder ] = useState(1);
-  const image = product_images.find(img => img.display_order === selectedDisplayOrder);
-  const imageUrl = image ? getImageUrl(image.image_path) : null;
+  // Sorted by display_order, but selected by image_path: display_order can have gaps or
+  // repeats after images are deleted, image_path is always unique.
+  const images = [...product_images].sort((a, b) => a.display_order - b.display_order);
+  const [ selectedPath, setSelectedPath ] = useState(null);
+  // Falls back to the first image, also when moving to another product
+  const selectedImage = images.find((image) => image.image_path === selectedPath) ?? images[0];
+  // Which image the full-screen preview shows; null = closed
+  const [ lightboxIndex, setLightboxIndex ] = useState(null);
+
+  // Moving inside the preview also moves the page's big image, so closing lands on the same one
+  function handleLightboxIndexChange(index) {
+    setLightboxIndex(index);
+    setSelectedPath(images[index].image_path);
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -24,26 +37,65 @@ const ProductDetail = () => {
 
       <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* Gallery */}
-        <div className="flex gap-4">
-          <div className="flex flex-col gap-3">
-            {product_images.map((image) => (
-              <img
-                key={image.image_path}
-                src={getImageUrl(image.image_path)}
-                onClick={() => setSelectedDisplayOrder(image.display_order)}
-                className={`object-cover w-16 h-16 rounded-md cursor-pointer border
-                  ${image.display_order === selectedDisplayOrder ? 'border-2 border-blue-500' : 'border-gray-200'}
-                `}
-              />
-            ))}
+        {/* Phones: thumbnails in a row under the image, scrolling sideways.
+            Desktop (md+): a column on the left showing 5 thumbnails plus half of the 6th,
+            so it's clear the list scrolls down. 5 × 64px + 5 × 12px gap + 32px half = 412px. */}
+        <div className="flex min-w-0 flex-col-reverse gap-3 md:flex-row md:gap-4">
+          {images.length > 1 && (
+            <ul
+              aria-label="รูปสินค้า"
+              className="flex shrink-0 gap-3 overflow-x-auto p-1 md:max-h-[412px] md:flex-col md:overflow-x-visible md:overflow-y-auto"
+            >
+              {images.map((image, index) => {
+                const isSelected = image.image_path === selectedImage.image_path;
+
+                return (
+                  <li key={image.image_path} className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPath(image.image_path)}
+                      aria-label={`ดูรูปที่ ${index + 1} จาก ${images.length}`}
+                      aria-current={isSelected ? 'true' : undefined}
+                      className={`block h-16 w-16 overflow-hidden rounded-md border bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
+                        ${isSelected ? 'border-2 border-blue-500' : 'border-gray-200 hover:border-gray-400'}
+                      `}
+                    >
+                      <img src={getImageUrl(image.image_path)} alt="" className="h-full w-full object-cover" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="flex min-w-0 flex-1 items-center justify-center rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            {selectedImage ? (
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(images.indexOf(selectedImage))}
+                aria-label={`ขยายรูป ${name}`}
+                className="group relative block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+              >
+                <img
+                  src={getImageUrl(selectedImage.image_path)}
+                  alt=""
+                  className="h-96 w-full object-contain"
+                />
+                {/* Tells people the image can be enlarged */}
+                <span className="absolute right-0 bottom-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-neutral-700 shadow ring-1 ring-gray-200 transition-colors group-hover:bg-blue-50 group-hover:text-blue-600" aria-hidden="true">
+                  <Expand size={18} />
+                </span>
+              </button>
+            ) : (
+              <p className="flex h-96 items-center text-neutral-500">ยังไม่มีรูปสินค้า</p>
+            )}
           </div>
-          <div className="flex-1 bg-white rounded-2xl border border-gray-100 shadow-sm flex items-center justify-center p-6">
-            <img
-              src={imageUrl}
-              alt={name}
-              className="object-contain w-full h-96"
-            />
-          </div>
+          <ImageLightbox
+            images={images.map((image) => getImageUrl(image.image_path))}
+            index={lightboxIndex}
+            onIndexChange={handleLightboxIndexChange}
+            onClose={() => setLightboxIndex(null)}
+            name={name}
+          />
         </div>
 
         {/* Info */}
