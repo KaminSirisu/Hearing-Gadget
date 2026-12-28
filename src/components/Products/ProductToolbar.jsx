@@ -1,8 +1,15 @@
-const ProductToolbar = ({ count, sortOptions, sortValue, onSortChange }) => {
+const ProductToolbar = ({ from, to, total, sortOptions, sortValue, onSortChange }) => {
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 py-5 lg:pt-0">
-            <p className="text-base" aria-live="polite">
-                แสดง <span className="font-semibold text-brand-ink tabular-nums">{count}</span> รายการ
+            <p className="text-base tabular-nums" aria-live="polite">
+                {total === 0 ? (
+                    'ไม่พบสินค้า'
+                ) : (
+                    <>
+                        แสดง <span className="font-semibold text-brand-ink">{from === to ? from : `${from}–${to}`}</span> จาก{' '}
+                        <span className="font-semibold text-brand-ink">{total}</span> รายการ
+                    </>
+                )}
             </p>
             <div className="flex items-center gap-2">
                 <label htmlFor="product-sort" className="text-base">เรียงสินค้าตาม</label>

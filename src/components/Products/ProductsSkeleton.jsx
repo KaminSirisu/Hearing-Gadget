@@ -1,5 +1,5 @@
 // Mirrors the real page: header, sidebar (desktop) / filter button (phone), toolbar, card grid, facts strip
-const ProductsSkeleton = ({ count = 9 }) => {
+const ProductsSkeleton = ({ count = 12 }) => {
   return (
     <div aria-hidden="true">
       <div className="bg-gradient-to-b from-brand-soft to-white">
@@ -19,7 +19,7 @@ const ProductsSkeleton = ({ count = 9 }) => {
             <div className="h-6 w-24 animate-pulse rounded bg-slate-200" />
             <div className="h-11 w-48 animate-pulse rounded-full bg-slate-200" />
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 min-[72rem]:grid-cols-4 min-[72rem]:gap-5">
             {Array.from({ length: count }).map((_, index) => (
               <div key={index} className="aspect-[3/4] animate-pulse rounded-lg bg-slate-200" />
             ))}

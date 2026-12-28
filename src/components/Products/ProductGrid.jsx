@@ -20,7 +20,7 @@ const ProductGrid = ({ products, onClearAll }) => {
     }
 
     return (
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 min-[72rem]:grid-cols-4 min-[72rem]:gap-5">
             {products.map((product) => (
                 <li key={product.id}>
                     <ProductCard product={product} />
