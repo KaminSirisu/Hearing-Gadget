@@ -8,6 +8,7 @@ import Table from '../../components/Table.jsx';
 import { getProducts, getProduct, createProduct, updateProduct, deleteProduct } from '../../services/productService.js';
 import { getCategories } from '../../services/categoryService.js';
 import { uploadProductImage, getImageUrl, deleteProductImageFromStorage } from '../../services/storageService.js';
+import { getCoverImage } from '../../utils/getCoverImage.js';
 import { createProductImage, deleteProductImage, deleteProductImagesByIds } from '../../services/productImageService.js';
 
 const AdminProductPage = () => {
@@ -49,7 +50,7 @@ const AdminProductPage = () => {
       render: (product) =>
         product.product_images?.length > 0 ? (
           <img
-            src={getImageUrl(product.product_images[0].image_path)}
+            src={getImageUrl(getCoverImage(product.product_images).image_path)}
             alt={product.name}
             className="h-14 w-14 rounded-lg border border-gray-100 bg-gray-50 object-contain"
           />
