@@ -1,4 +1,4 @@
-import Home from "./pages/Home.jsx";
+import Home, { loaderHome } from "./pages/Home.jsx";
 import Products, { loaderProductsPublic } from "./pages/Products.jsx";
 import AboutUs from "./pages/AboutUs.jsx";
 import Contact, { actionContact } from "./pages/Contact.jsx";
@@ -34,7 +34,8 @@ function App() {
       children: [
         { 
           index: true,
-          element: <Home />
+          element: <Home />,
+          loader: loaderHome
         },
         {
           path: 'products',

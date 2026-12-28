@@ -126,6 +126,19 @@ export async function getProductsPageData() {
     }
 }
 
+// Home's recommended models: only the price comes from the DB, their specs are written on Home
+export async function getProductPricesBySlugs(slugs) {
+    const { data, error } = await supabase
+        .from("products")
+        .select("slug, price")
+        .in("slug", slugs)
+        .eq("is_active", true);
+
+    if (error) throw error;
+
+    return data;
+}
+
 export async function getProductBySlug(slug) {
     const { data, error } = await supabase
         .from("products")

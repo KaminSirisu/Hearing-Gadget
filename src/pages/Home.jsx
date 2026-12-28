@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { Await, Link, useLoaderData } from 'react-router-dom';
 import {
   ShieldCheck,
   Award,
@@ -16,6 +16,8 @@ import {
   ArrowRight,
   Info,
 } from 'lucide-react';
+import { getProductPricesBySlugs } from '../services/productService.js';
+import { formatPrice } from '../utils/formatPrice.js';
 import { heroDevices, signiaFast, signiaFun, signiaRun, shopWaitingArea, shopee, lazada, line } from '../image.js';
 
 const PHONE_DISPLAY = '085-663-3099';
@@ -49,10 +51,12 @@ const solutions = [
   'ครั้งแรกของโลกที่ผู้ใช้เลือกระดับเสียงที่เหมาะกับตัวเองได้เอง ไม่ต้องกลับไปให้ช่างปรับทุกครั้ง',
 ];
 
-// Specs taken from each model's product page on the old hearinggadget.com store
+// Specs taken from each model's product page on the old hearinggadget.com store.
+// slug must match the product's "Web address (slug)" in admin: it's the card's link and where its price comes from.
 const products = [
   {
     name: 'Signia Fast P',
+    slug: 'signia-fast-p',
     image: signiaFast,
     tag: 'รุ่นเริ่มต้น ราคาคุ้มค่า',
     features: [
@@ -63,6 +67,7 @@ const products = [
   },
   {
     name: 'Signia Fun P',
+    slug: 'signia-fun-p',
     image: signiaFun,
     tag: 'เสียงพูดชัดขึ้นจากรุ่น Fast P',
     features: [
@@ -73,6 +78,7 @@ const products = [
   },
   {
     name: 'Signia Run P',
+    slug: 'signia-run-p',
     image: signiaRun,
     tag: 'ปรับเสียงผ่านสมาร์ทโฟน',
     features: [
@@ -162,7 +168,21 @@ const ContactCard = ({ as: Tag = 'a', icon, title, highlight, note, className = 
   </Tag>
 );
 
+// Price row of a product card. Shows "ask for price" when the product isn't found
+// (slug changed in admin, product hidden, or the database didn't answer).
+function CardPrice({ prices, slug }) {
+  const product = prices.find((row) => row.slug === slug);
+
+  if (!product) {
+    return <p className="text-base font-semibold text-slate-600">สอบถามราคา</p>;
+  }
+
+  return <p className="text-2xl font-bold text-brand-ink">{formatPrice(product.price)}</p>;
+}
+
 const Home = () => {
+  const { prices } = useLoaderData();
+
   // Show the sticky phone bar only after the hero's call/LINE buttons scroll out of view
   const heroActionsRef = useRef(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
@@ -347,7 +367,11 @@ const Home = () => {
 
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p) => (
-              <li key={p.name} className={`flex flex-col overflow-hidden rounded-3xl bg-white ${softShadow}`}>
+              // The title link stretches over the whole card, so the card is one click target with a short link name
+              <li
+                key={p.name}
+                className={`group relative flex flex-col overflow-hidden rounded-3xl bg-white transition-shadow hover:shadow-[0_20px_44px_-20px_rgb(23_64_106/0.45)] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand ${softShadow}`}
+              >
                 {/* Each photo is framed as its own 4:5 tile, so the different photo backgrounds read as the frame */}
                 <div className="px-5 pt-5">
                   <img
@@ -358,14 +382,37 @@ const Home = () => {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-xl font-bold text-brand-ink">{p.name}</h3>
+                  <h3 className="text-xl font-bold text-brand-ink">
+                    <Link
+                      to={`/products/${p.slug}`}
+                      className="after:absolute after:inset-0 focus-visible:outline-none group-hover:text-brand"
+                    >
+                      {p.name}
+                    </Link>
+                  </h3>
                   <p className="mt-0.5 font-semibold text-brand">{p.tag}</p>
                   <ul className="mt-3 mb-5 list-disc space-y-1 pl-5 text-base leading-relaxed marker:text-accent">
                     {p.features.map((f) => (
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
-                  
+
+                  <div className="mt-auto flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
+                    <div>
+                      <p className="text-sm text-slate-600">ราคา</p>
+                      {/* Page shows right away; only the price waits for the database */}
+                      <Suspense fallback={<div className="mt-1 h-8 w-32 animate-pulse rounded-md bg-slate-200" aria-hidden="true" />}>
+                        <Await resolve={prices}>
+                          {(rows) => <CardPrice prices={rows} slug={p.slug} />}
+                        </Await>
+                      </Suspense>
+                    </div>
+                    {/* Visual cue only: the title link above is what screen readers announce */}
+                    <span className="inline-flex items-center gap-1 pb-1 text-base font-semibold text-brand" aria-hidden="true">
+                      ดูรายละเอียด
+                      <ArrowRight size={18} strokeWidth={STROKE} className="transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
                 </div>
               </li>
             ))}
@@ -376,7 +423,7 @@ const Home = () => {
               to="/products"
               className={`inline-flex items-center gap-2 rounded-full border border-brand bg-white px-7 py-3 text-lg font-semibold text-brand transition-colors hover:bg-brand hover:text-white ${focusRing}`}
             >
-              {/* "รุ่นอื่น" not "ทั้งหมด": the 3 models above aren't in the online store, so don't promise them there */}
+              {/* "รุ่นอื่น": the 3 models above have their own links, this one leads to the rest of the store */}
               ดูเครื่องช่วยฟังรุ่นอื่นและอุปกรณ์
               <ArrowRight size={20} aria-hidden="true" strokeWidth={STROKE} />
             </Link>
@@ -534,5 +581,16 @@ const Home = () => {
     </div>
   );
 };
+
+// Not awaited, so Home renders at once instead of waiting on the database.
+// If the request fails, cards fall back to "สอบถามราคา" rather than breaking the whole page.
+export function loaderHome() {
+  const prices = getProductPricesBySlugs(products.map((p) => p.slug)).catch((error) => {
+    console.error('Loading Home prices failed:', error);
+    return [];
+  });
+
+  return { prices };
+}
 
 export default Home;
