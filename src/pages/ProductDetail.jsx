@@ -4,6 +4,8 @@ import { getProductBySlug } from "../services/productService";
 import { getImageUrl } from "../services/storageService";
 import { formatPrice } from "../utils/formatPrice";
 import { shopee, lazada } from "../image.js";
+import { Expand } from "lucide-react";
+import ImageLightbox from "../components/Products/ImageLightbox.jsx";
 
 const ProductDetail = () => {
   const { name, price, description, categories, product_images, shopee_url, lazada_url } = useLoaderData();
@@ -14,6 +16,14 @@ const ProductDetail = () => {
   const [ selectedPath, setSelectedPath ] = useState(null);
   // Falls back to the first image, also when moving to another product
   const selectedImage = images.find((image) => image.image_path === selectedPath) ?? images[0];
+  // Which image the full-screen preview shows; null = closed
+  const [ lightboxIndex, setLightboxIndex ] = useState(null);
+
+  // Moving inside the preview also moves the page's big image, so closing lands on the same one
+  function handleLightboxIndexChange(index) {
+    setLightboxIndex(index);
+    setSelectedPath(images[index].image_path);
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -59,15 +69,33 @@ const ProductDetail = () => {
           )}
           <div className="flex min-w-0 flex-1 items-center justify-center rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
             {selectedImage ? (
-              <img
-                src={getImageUrl(selectedImage.image_path)}
-                alt={name}
-                className="h-96 w-full object-contain"
-              />
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(images.indexOf(selectedImage))}
+                aria-label={`ขยายรูป ${name}`}
+                className="group relative block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+              >
+                <img
+                  src={getImageUrl(selectedImage.image_path)}
+                  alt=""
+                  className="h-96 w-full object-contain"
+                />
+                {/* Tells people the image can be enlarged */}
+                <span className="absolute right-0 bottom-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-neutral-700 shadow ring-1 ring-gray-200 transition-colors group-hover:bg-blue-50 group-hover:text-blue-600" aria-hidden="true">
+                  <Expand size={18} />
+                </span>
+              </button>
             ) : (
               <p className="flex h-96 items-center text-neutral-500">ยังไม่มีรูปสินค้า</p>
             )}
           </div>
+          <ImageLightbox
+            images={images.map((image) => getImageUrl(image.image_path))}
+            index={lightboxIndex}
+            onIndexChange={handleLightboxIndexChange}
+            onClose={() => setLightboxIndex(null)}
+            name={name}
+          />
         </div>
 
         {/* Info */}
