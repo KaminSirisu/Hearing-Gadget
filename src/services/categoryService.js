@@ -10,6 +10,18 @@ export async function getCategories() {
     return data;
 }
 
+// Public /products sidebar: count only active products, so each number matches what customers can see
+export async function getPublicCategories() {
+    const { data, error } = await supabase
+        .from("categories")
+        .select(`*, products(count)`)
+        .eq("products.is_active", true);
+
+    if (error) throw error;
+
+    return data;
+}
+
 export async function createCategories(category) {
     const { data, error } = await supabase
         .from("categories")

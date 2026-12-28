@@ -1,6 +1,6 @@
 import { supabase } from "../libs/supabase.js";
 import { slugify } from "../utils/slugify.js";
-import { getCategories } from "./categoryService.js";
+import { getPublicCategories } from "./categoryService.js";
 
 export async function getProducts() {
     const { data, error } = await supabase
@@ -113,17 +113,65 @@ export async function deleteProduct(id) {
     if (error) throw error;
 };
 
-export async function getProductsPageData() {
+export const PRODUCTS_PER_PAGE = 20;
+
+// "สินค้าแนะนำ" = products marked featured first, newest next. Every sort ends with id,
+// so products with the same price keep a fixed order and never jump between pages.
+const SORT_ORDERS = {
+    'featured': [['featured', false], ['created_at', false]],
+    'price-asc': [['price', true]],
+    'price-desc': [['price', false]],
+};
+
+// Public /products: one page of active products, filtered and sorted by the database
+export async function getPublicProducts({ page, categoryIds, minPrice, maxPrice, sort }) {
+    const from = (page - 1) * PRODUCTS_PER_PAGE;
+
+    let query = supabase
+        .from("products")
+        .select(`
+            id,
+            name,
+            slug,
+            price,
+            category_id,
+            product_images(
+                id,
+                image_path,
+                display_order
+            )
+        `, { count: "exact" })
+        .eq("is_active", true);
+
+    if (categoryIds.length > 0) query = query.in("category_id", categoryIds);
+    if (minPrice !== null) query = query.gte("price", minPrice);
+    if (maxPrice !== null) query = query.lte("price", maxPrice);
+
+    for (const [column, ascending] of SORT_ORDERS[sort]) {
+        query = query.order(column, { ascending, nullsFirst: false });
+    }
+
+    const { data, error, count } = await query
+        .order("id")
+        .range(from, from + PRODUCTS_PER_PAGE - 1);
+
+    if (error) throw error;
+
+    return { products: data, totalCount: count };
+}
+
+export async function getProductsPageData(productsQuery) {
     const [
-        products,
+        { products, totalCount },
         categories
     ] = await Promise.all([
-        getProducts(),
-        getCategories()
+        getPublicProducts(productsQuery),
+        getPublicCategories()
     ])
 
     return {
         products,
+        totalCount,
         categories
     }
 }

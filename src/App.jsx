@@ -14,6 +14,7 @@ import UserLayout from "./layouts/UserLayout.jsx";
 import Error from "./pages/Error.jsx";
 import { Bounce, ToastContainer } from "react-toastify";
 import ProductDetail, { loaderProductDetail } from "./pages/ProductDetail.jsx";
+import ProductsSkeleton from "./components/Products/ProductsSkeleton.jsx";
 
 function HydrateFallback() {
   return (
@@ -40,7 +41,9 @@ function App() {
         {
           path: 'products',
           element: <Products />,
-          loader: loaderProductsPublic
+          loader: loaderProductsPublic,
+          // Hard reload of /products: show the page-shaped skeleton inside the layout instead of the root "Loading..."
+          HydrateFallback: ProductsSkeleton
         },
         {
           path: 'products/:slug',
