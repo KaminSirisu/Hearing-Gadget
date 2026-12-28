@@ -8,30 +8,31 @@ const ProductCard = ({ product }) => {
     const imageUrl = image ? getImageUrl(image.image_path) : null;
 
     return (
-        /* 
-          1. transition-all duration-300: Makes the shadow fade in smoothly
-          2. border border-neutral-200: Base subtle border
-          3. hover:border-neutral-300 hover:shadow-2xl: Full surround shadow & border change on hover
-        */
-        <div className="flex flex-col h-full bg-white rounded-lg p-5 hover:border-neutral-50 hover:shadow-lg transition-all duration-300">
-            <Link to={`/products/${product.slug}`} className="flex flex-col h-full">
+        // The original card: light weights, centred price, shadow only on hover.
+        // Kept on top of it: smaller padding on 2-column phones, lazy images, a keyboard focus outline.
+        <div className="flex h-full flex-col rounded-lg bg-white p-3 transition-all duration-300 hover:shadow-lg sm:p-5">
+            <Link
+                to={`/products/${product.slug}`}
+                className="flex h-full flex-col rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            >
                 {imageUrl ? (
                     <img
                         src={imageUrl}
                         alt={product.name}
-                        className="h-56 w-full object-contain"
+                        loading="lazy"
+                        className="h-40 w-full object-contain sm:h-56"
                     />
                 ) : (
-                    <div className="flex h-56 w-full items-center justify-center bg-gray-100 text-sm text-gray-400 rounded-md">
-                        No Image
+                    <div className="flex h-40 w-full items-center justify-center rounded-md bg-gray-100 text-sm text-gray-500 sm:h-56">
+                        ยังไม่มีรูปสินค้า
                     </div>
                 )}
-                
-                <div className="flex flex-col gap-1 mt-5 grow">
-                    <h3 className="font-medium text-neutral-800 line-clamp-2" title={product.name}>
+
+                <div className="mt-5 flex grow flex-col gap-1">
+                    <h3 className="line-clamp-2 font-sans font-normal text-brand-ink" title={product.name}>
                         {product.name}
                     </h3>
-                    <p className="font-medium text-[15px] text-center mt-auto pt-2">
+                    <p className="mt-auto pt-2 text-center text-[15px] font-normal text-brand-ink tabular-nums">
                         {formatPrice(product.price)}
                     </p>
                 </div>

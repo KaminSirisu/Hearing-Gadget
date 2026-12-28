@@ -26,9 +26,9 @@ const Products = () => {
   const [ sortValue, setSortValue ] = useState('featured');
 
   const SORT_OPTIONS = [
-    { value: 'featured', label: 'Featured', compareFn: null },
-    { value: 'price-asc', label: 'Price: Low to High', compareFn: (a, b) => Number(a.price) - Number(b.price) },
-    { value: 'price-desc', label: 'Price: High to Low', compareFn: (a, b) => Number(b.price) - Number(a.price) },
+    { value: 'featured', label: 'สินค้าแนะนำ', compareFn: null },
+    { value: 'price-asc', label: 'ราคา (ต่ำ-สูง)', compareFn: (a, b) => Number(a.price) - Number(b.price) },
+    { value: 'price-desc', label: 'ราคา (สูง-ต่ำ)', compareFn: (a, b) => Number(b.price) - Number(a.price) },
   ]
 
   function toggleCategory(categoryId) {
@@ -87,13 +87,13 @@ const Products = () => {
 
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       {isLoading ? (
         <ProductsSkeleton />
       ): (
         <>
           <HeroBanner />
-          <div className="flex">
+          <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 lg:grid lg:grid-cols-[17.5rem_1fr] lg:gap-8">
             <FilterSidebar 
               categories={categories} 
               selectedCategoryIds={selectedCategoryIds}
@@ -104,15 +104,15 @@ const Products = () => {
               onApplyPrice={onApplyPrice} 
               onApplyCategories={onApplyCategories} 
             />
-            <div className="flex-1">
+            <div>
               <ProductToolbar count={resultFilteredProducts.length} sortOptions={SORT_OPTIONS} sortValue={sortValue} onSortChange={onSortChange} />
               <ProductGrid products={resultFilteredProducts} onClearAll={onClearAll}/>
             </div>
             
           </div>
           
-          <section className="my-5">
-            <div className="max-w-7xl mx-auto">
+          <section className="px-5 pb-20 sm:px-6">
+            <div className="mx-auto max-w-6xl">
               <FeatureBanner />
             </div>
           </section>
