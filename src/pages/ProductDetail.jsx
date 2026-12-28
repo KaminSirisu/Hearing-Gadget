@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLoaderData, Link } from "react-router-dom";
+import { useLoaderData, Link, data, isRouteErrorResponse, useRouteError } from "react-router-dom";
 import { getProductBySlug } from "../services/productService";
 import { getImageUrl } from "../services/storageService";
 import { formatPrice } from "../utils/formatPrice";
@@ -108,7 +108,10 @@ const ProductDetail = () => {
           <h1 className="text-3xl font-bold text-neutral-800">{name}</h1>
           <p className="text-2xl font-bold text-blue-600">{formatPrice(price)}</p>
 
+          {/* Admin saves an empty string when there's no link: only show the shops that have one */}
+          {(shopee_url || lazada_url) && (
           <div className="flex flex-col gap-3 pt-4">
+            {shopee_url && (
             <a
               href={shopee_url}
               target="_blank"
@@ -117,6 +120,8 @@ const ProductDetail = () => {
             >
               <img src={shopee} alt="Shopee" className="w-6 h-6" /> ซื้อที่ Shopee
             </a>
+            )}
+            {lazada_url && (
             <a
               href={lazada_url}
               target="_blank"
@@ -125,7 +130,9 @@ const ProductDetail = () => {
             >
               <img src={lazada} alt="Lazada" className="w-6 h-6 rounded-md" /> ซื้อที่ Lazada
             </a>
+            )}
           </div>
+          )}
         </div>
       </div>
 
@@ -140,5 +147,31 @@ const ProductDetail = () => {
 export default ProductDetail
 
 export const loaderProductDetail = async ({ params }) => {
-  return await getProductBySlug(params.slug);
+  const product = await getProductBySlug(params.slug);
+  // Wrong, old or inactive link: a real 404, shown by ProductDetailError below
+  if (!product) throw data('ไม่พบสินค้า', { status: 404 });
+  return product;
+}
+
+// Shown inside the site layout (Navbar and Footer stay) when the loader throws
+export const ProductDetailError = () => {
+  const error = useRouteError();
+  const isNotFound = isRouteErrorResponse(error) && error.status === 404;
+
+  return (
+    <section className="mx-auto max-w-6xl px-5 py-20 text-center sm:px-6">
+      <h1 className="text-2xl font-bold text-brand-ink">
+        {isNotFound ? 'ไม่พบสินค้านี้' : 'โหลดข้อมูลสินค้าไม่สำเร็จ'}
+      </h1>
+      <p className="mt-3 text-sm">
+        {isNotFound ? 'สินค้านี้อาจถูกนำออกแล้ว หรือลิงก์ไม่ถูกต้อง' : 'กรุณาลองใหม่อีกครั้งในภายหลัง'}
+      </p>
+      <Link
+        to="/products"
+        className="mt-6 inline-flex min-h-11 items-center rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        ดูสินค้าทั้งหมด
+      </Link>
+    </section>
+  );
 }
