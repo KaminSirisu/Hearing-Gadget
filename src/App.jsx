@@ -13,7 +13,7 @@ import AdminSettingPage, { actionSettings, loaderSettings } from "./pages/admin/
 import UserLayout from "./layouts/UserLayout.jsx";
 import Error from "./pages/Error.jsx";
 import { Bounce, ToastContainer } from "react-toastify";
-import ProductDetail, { loaderProductDetail } from "./pages/ProductDetail.jsx";
+import ProductDetail, { loaderProductDetail, ProductDetailError } from "./pages/ProductDetail.jsx";
 import ProductsSkeleton from "./components/Products/ProductsSkeleton.jsx";
 
 function HydrateFallback() {
@@ -48,7 +48,9 @@ function App() {
         {
           path: 'products/:slug',
           element: <ProductDetail />,
-          loader: loaderProductDetail
+          loader: loaderProductDetail,
+          // Not found / failed load: keep Navbar and Footer instead of the root error page
+          errorElement: <ProductDetailError />
         },
         {
           path: 'about',

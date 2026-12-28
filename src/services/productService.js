@@ -201,7 +201,10 @@ export async function getProductBySlug(slug) {
             )
         `)
         .eq('slug', slug)
-        .single()
+        // Inactive products are hidden from the public site, also by direct link
+        .eq('is_active', true)
+        // null when nothing matches, instead of an error, so the page can show "not found"
+        .maybeSingle()
 
     if (error) throw error;
 
