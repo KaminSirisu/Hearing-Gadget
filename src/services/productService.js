@@ -38,10 +38,37 @@ export async function getProduct(id) {
     return data;
 }
 
+// The slug is the product's web address (/products/<slug>). Admins can type their own;
+// a blank one falls back to the name. It must be non-empty and not used by another product,
+// otherwise that product's page can't be opened.
+async function buildSlug(product, excludeId) {
+    const slug = slugify(product.slug || product.name);
+
+    if (!slug) {
+        const error = new Error('Slug is empty');
+        error.code = 'SLUG_EMPTY';
+        throw error;
+    }
+
+    let query = supabase.from("products").select("id").eq("slug", slug);
+    if (excludeId) query = query.neq("id", excludeId);
+
+    const { data, error } = await query;
+    if (error) throw error;
+
+    if (data.length > 0) {
+        const takenError = new Error('Slug already used');
+        takenError.code = 'SLUG_TAKEN';
+        throw takenError;
+    }
+
+    return slug;
+}
+
 export async function createProduct(product) {
     const productData = {
         ...product,
-        slug: slugify(product.name),
+        slug: await buildSlug(product),
         price: Number(product.price),
     }
     
@@ -59,7 +86,8 @@ export async function createProduct(product) {
 export async function updateProduct(id, product) {
     const { image, ...productData } = product;
 
-    productData.slug = slugify(productData.name);
+    // Uses the slug from the form, so renaming a product no longer changes its web address
+    productData.slug = await buildSlug(productData, id);
     productData.price = Number(productData.price);
 
     const { data, error } = await supabase

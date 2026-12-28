@@ -257,6 +257,12 @@ export const loaderProducts = async () => {
   return { products, categories };
 }
 
+function slugErrorMessage(error) {
+  if (error.code === 'SLUG_EMPTY') return 'Please type a web address (slug) in English letters or numbers.';
+  if (error.code === 'SLUG_TAKEN') return 'Another product already uses this web address (slug). Please choose a different one.';
+  return null;
+}
+
 export const actionProducts = async ({ request }) => {
   const formData = await request.formData();
   const intent = formData.get('intent');
@@ -285,6 +291,7 @@ export const actionProducts = async ({ request }) => {
   const images = formData.getAll('images');
   const product = {
     name: formData.get('name'),
+    slug: formData.get('slug'),
     category_id: formData.get('category_id'),
     price: formData.get('price'),
     stock: formData.get('stock'),
@@ -320,7 +327,7 @@ export const actionProducts = async ({ request }) => {
         toast.warning('Product saved, but some images failed to upload. Edit the product to re-upload them.');
         return { success: true };
       }
-      toast.error('Failed to create product. Please try again.');
+      toast.error(slugErrorMessage(error) ?? 'Failed to create product. Please try again.');
       return { success: false };
     }
   }
@@ -364,7 +371,7 @@ export const actionProducts = async ({ request }) => {
         toast.warning('Product updated, but some images failed to upload. Edit the product to re-upload them.');
         return { success: true };
       }
-      toast.error("Failed to update product. Please try again.");
+      toast.error(slugErrorMessage(error) ?? "Failed to update product. Please try again.");
       return { success: false };
     }
   }

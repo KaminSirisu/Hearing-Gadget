@@ -4,6 +4,7 @@ import { useFetcher } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import Modal, { useModal } from '../Modal';
 import { getImageUrl } from '../../services/storageService';
+import { slugify } from '../../utils/slugify';
 
 // Inner form — consumes ModalContext to get onClose without prop drilling
 function ProductForm({ product, categories }) {
@@ -13,8 +14,11 @@ function ProductForm({ product, categories }) {
     const fileInputRef = useRef(null);
 
     const [ previewImages, setPreviewImages ] = useState([]);
+    // New products: the slug follows the name until the admin types their own
+    const [ slugEdited, setSlugEdited ] = useState(false);
     const [ formData, setFormData ] = useState({
         name: '',
+        slug: '',
         category_id: '',
         price: 0,
         stock: 0,
@@ -28,6 +32,7 @@ function ProductForm({ product, categories }) {
         if (product) {
             setFormData({
                 name: product.name || '',
+                slug: product.slug || '',
                 category_id: product.category_id || '',
                 price: product.price ?? 0,
                 stock: product.stock ?? 0,
@@ -46,6 +51,7 @@ function ProductForm({ product, categories }) {
         } else {
             setFormData({ 
                 name: '', 
+                slug: '',
                 category_id: '', 
                 price: 0, 
                 stock: 0, 
@@ -56,7 +62,8 @@ function ProductForm({ product, categories }) {
             });
             setPreviewImages([]);
         }
-        
+        // Existing products keep their saved address, so renaming doesn't break links
+        setSlugEdited(Boolean(product));
     }, [product]);
 
     useEffect(() => {
@@ -72,6 +79,21 @@ function ProductForm({ product, categories }) {
             ...prev, 
             [name]: type === 'checkbox' ? checked : value 
         }));
+    }
+
+    function handleNameChange(e) {
+        const name = e.target.value;
+
+        setFormData((prev) => ({
+            ...prev,
+            name,
+            slug: slugEdited ? prev.slug : slugify(name)
+        }));
+    }
+
+    function handleSlugChange(e) {
+        setSlugEdited(true);
+        setFormData((prev) => ({ ...prev, slug: e.target.value }));
     }
 
     function handleImageChange(e) {
@@ -114,9 +136,27 @@ function ProductForm({ product, categories }) {
                     type="text"
                     name="name"
                     value={formData.name}
-                    onChange={handleChange}
+                    onChange={handleNameChange}
                     placeholder="Enter product name"
                 />
+            </div>
+
+            {/* Slug (web address) */}
+            <div>
+                <label htmlFor="product-slug" className="mb-1 block text-sm font-medium text-gray-700">Web address (slug)</label>
+                <input
+                    id="product-slug"
+                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    type="text"
+                    name="slug"
+                    value={formData.slug}
+                    onChange={handleSlugChange}
+                    placeholder="e.g. signia-fast-p"
+                    aria-describedby="product-slug-hint"
+                />
+                <p id="product-slug-hint" className="mt-1 text-xs text-gray-500">
+                    English letters, numbers and dashes. Page link: /products/{slugify(formData.slug) || '…'}
+                </p>
             </div>
 
             {/* Category */}
