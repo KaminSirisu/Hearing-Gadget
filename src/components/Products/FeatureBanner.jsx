@@ -1,55 +1,30 @@
-import { Headset, ShieldCheck, Truck, Undo2 } from "lucide-react"
+import { Award, BadgeCheck, ShieldCheck, Store } from "lucide-react"
+
+// Only facts from the old hearinggadget.com store (or confirmed by the owner), same as Home's proof strip.
+// No free shipping (old site: "ราคาไม่รวมค่าจัดส่ง") and no returns policy exist, so they are not listed.
+const facts = [
+  { Icon: ShieldCheck, title: 'ผ่านการรับรอง อย.', text: 'นำเข้าเป็นเครื่องมือแพทย์' },
+  { Icon: Award, title: 'Signia เดิมคือ Siemens', text: 'แบรนด์ที่มีมานานกว่า 100 ปี' },
+  { Icon: Store, title: 'มีหน้าร้านจริง', text: 'ซอยนวมินทร์ 143 กรุงเทพฯ' },
+  { Icon: BadgeCheck, title: 'รับประกัน 1 ปี', text: 'พร้อมบริการหลังการขาย' },
+]
 
 const FeatureBanner = () => {
   return (
-    <div className="flex gap-20 bg-blue-50 shadow rounded-lg justify-center px-10 py-5">
-        <div className='flex gap-5 items-center'>
-            <Truck size={30} className="text-blue-500" />
-            <div>
-                <p>
-                    Free Shipping
-                </p>
-                <p className="text-neutral-500 text-xs">
-                    on all orders over $99
-                </p>
-            </div>
-        </div>
-        <div className="flex gap-5 items-center">
-            <ShieldCheck size={30} className="text-blue-500" />
-            <div>
-                <p>
-                    2-Year Warranty
-                </p>
-                <p className="text-neutral-500 text-xs">
-                    Peace of mind guaranteed
-                </p>
-            </div>
-            
-        </div>
-        <div className="flex gap-5 items-center">
-            <Undo2 size={30} className="text-blue-500" />
-            <div>
-                <p>
-                    30-Day Returns
-                </p>
-                <p className="text-neutral-500 text-xs">
-                    Hassle-free returns
-                </p>
-            </div>
-        </div>
-        <div className="flex gap-5 items-center">
-            <Headset size={30} className="text-blue-500" />
-            <div>
-              <p>
-                Expert Support
-              </p>
-              <p className="text-neutral-500 text-xs">
-                Here to help you hear better
-              </p> 
-            </div>
-        </div>
-    </div>
+    <ul aria-label="ความน่าเชื่อถือ" className="grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+      {facts.map(({ Icon, title, text }) => (
+        <li key={title} className="flex items-center gap-4 bg-white px-5 py-4 sm:px-6 sm:py-6">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent-soft">
+            <Icon size={24} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="font-bold text-brand-ink">{title}</p>
+            <p className="text-base">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   )
-} 
+}
 
 export default FeatureBanner

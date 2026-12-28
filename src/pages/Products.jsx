@@ -107,6 +107,8 @@ const Products = () => {
             <div className="flex-1">
               <ProductToolbar count={resultFilteredProducts.length} sortOptions={SORT_OPTIONS} sortValue={sortValue} onSortChange={onSortChange} />
               <ProductGrid products={resultFilteredProducts} onClearAll={onClearAll}/>
+              {/* Same note as the old hearinggadget.com store */}
+              <p className="mt-6 px-5 text-base">ราคาไม่รวมค่าจัดส่ง</p>
             </div>
             
           </div>
