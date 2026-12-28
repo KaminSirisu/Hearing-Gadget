@@ -13,7 +13,8 @@ function ProductForm({ product, categories }) {
 
     const fileInputRef = useRef(null);
 
-    const [ previewImages, setPreviewImages ] = useState([]);
+    // Only the images picked in this session; saved images come from the product itself
+    const [ newPreviews, setNewPreviews ] = useState([]);
     // New products: the slug follows the name until the admin types their own
     const [ slugEdited, setSlugEdited ] = useState(false);
     const [ formData, setFormData ] = useState({
@@ -41,13 +42,6 @@ function ProductForm({ product, categories }) {
                 shopee_url: product.shopee_url || '',
                 lazada_url: product.lazada_url || ''
             });
-            if (product.product_images?.length > 0) {
-                setPreviewImages(
-                    product.product_images.map(image => getImageUrl(image.image_path))
-                );
-            } else {
-                setPreviewImages([]);
-            }
         } else {
             setFormData({ 
                 name: '', 
@@ -60,8 +54,8 @@ function ProductForm({ product, categories }) {
                 shopee_url: '',
                 lazada_url: ''
             });
-            setPreviewImages([]);
         }
+        setNewPreviews([]);
         // Existing products keep their saved address, so renaming doesn't break links
         setSlugEdited(Boolean(product));
     }, [product]);
@@ -104,10 +98,12 @@ function ProductForm({ product, categories }) {
             return;
         };
 
-        setPreviewImages(files.map((file) => URL.createObjectURL(file)));
+        setNewPreviews(files.map((file) => URL.createObjectURL(file)));
     }
 
-    const oldImagePaths = product?.product_images?.map((image) => image.image_path) || [];
+    const savedImages = [...(product?.product_images || [])].sort((a, b) => a.display_order - b.display_order);
+    // New uploads continue after the highest saved position
+    const nextDisplayOrder = Math.max(0, ...savedImages.map((image) => image.display_order)) + 1;
 
     return (
         <fetcher.Form
@@ -117,16 +113,7 @@ function ProductForm({ product, categories }) {
         >
             <input type="hidden" name="intent" value={product ? 'update' : 'create'} />
             {product && <input type="hidden" name="id" value={product.id} />}
-            {oldImagePaths.length > 0 && 
-                oldImagePaths.map((imagePath) => (
-                    <input 
-                        key={imagePath}
-                        type="hidden" 
-                        name="old_image_paths" 
-                        value={imagePath} 
-                    />
-                ))
-            }
+            {product && <input type="hidden" name="next_display_order" value={nextDisplayOrder} />}
 
             {/* Product Name */}
             <div>
@@ -275,15 +262,26 @@ function ProductForm({ product, categories }) {
                     <ImagePlus size={15} />
                     Choose Image
                 </button>
-                {previewImages.length > 0 &&  (
+                {(savedImages.length > 0 || newPreviews.length > 0) && (
                     <div className="mt-3 flex flex-wrap gap-2">
-                        {previewImages.map((src) => (
+                        {savedImages.map((image) => (
                             <img
-                                key={src}
-                                src={src}
-                                alt="Product preview"
-                                className="mt-3 h-28 w-28 rounded-lg border border-gray-200 object-cover"
+                                key={image.image_path}
+                                src={getImageUrl(image.image_path)}
+                                alt="Saved product image"
+                                className="h-28 w-28 rounded-lg border border-gray-200 object-cover"
                             />
+                        ))}
+                        {/* Picked but not saved yet: added after the saved images on Save */}
+                        {newPreviews.map((src) => (
+                            <div key={src} className="relative">
+                                <img
+                                    src={src}
+                                    alt="New image, not saved yet"
+                                    className="h-28 w-28 rounded-lg border-2 border-blue-400 object-cover"
+                                />
+                                <span className="absolute left-1 top-1 rounded bg-blue-600 px-1.5 py-0.5 text-xs font-medium text-white">New</span>
+                            </div>
                         ))}
                     </div>
                 )}

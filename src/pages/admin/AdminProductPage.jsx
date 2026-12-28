@@ -342,25 +342,17 @@ export const actionProducts = async ({ request }) => {
         (image) => image instanceof File && image.size > 0
       )
 
-      if (validImages.length > 0) {
-        const oldImagePaths = formData.getAll('old_image_paths');
+      // New images are added after the existing ones (old images are removed one by one, not replaced)
+      const nextOrder = Number(formData.get('next_display_order')) || 1;
 
-        if (oldImagePaths.length > 0) {
-          for (const path of oldImagePaths) {
-            await deleteProductImageFromStorage(path);
-          }
-          await deleteProductImage(id);
-        }
+      for (const [index, image] of validImages.entries()) {
+        const imagePath = await uploadProductImage(image);
 
-        for (const [index, image] of validImages.entries()) {
-          const imagePath = await uploadProductImage(image);
-
-          await createProductImage({
-            product_id: id,
-            image_path: imagePath,
-            display_order: index + 1,
-          });
-        }
+        await createProductImage({
+          product_id: id,
+          image_path: imagePath,
+          display_order: nextOrder + index,
+        });
       }
       toast.success("Updated Product successfully!");
       return { success: true };
