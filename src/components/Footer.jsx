@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import line from '../assets/line.png';
+import logo from '../assets/logo.png';
 
 const contactRow = 'flex min-h-11 items-center gap-2.5 hover:text-brand';
 
@@ -8,7 +9,7 @@ const Footer = () => {
     <footer className="border-t border-slate-200 bg-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-sm text-brand-ink sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
-          <p className="text-base font-bold">Hearing Gadget</p>
+          <img src={logo} alt="Hearing Gadget" width={294} height={169} className="h-14 w-auto" />
           <p className="mt-2 text-slate-600">
             ศูนย์จัดจำหน่ายและซ่อมเครื่องช่วยฟังแบรนด์ Signia, Akera, Siemens, Rexton ฯลฯ
           </p>
@@ -25,7 +26,7 @@ const Footer = () => {
             </li>
             <li>
               <a href="https://line.me/R/ti/p/@pkq8904c" target="_blank" rel="noopener noreferrer" className={contactRow}>
-                <img src={line} alt="" className="h-[18px] w-[18px]" />
+                <img src={line} alt="" className="h-4.5 w-4.5" />
                 LINE: @pkq8904c
               </a>
             </li>

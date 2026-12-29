@@ -1,11 +1,12 @@
 import { Menu, X, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import logo from '../assets/logo.png';
 
 const links = [
   { to: '/', label: 'หน้าแรก', end: true },
   { to: '/products', label: 'รายการสินค้า' },
-  { to: '/about', label: 'เกี่ยวกับเรา' },
+  { to: '/article', label: 'บทความ' },
   { to: '/contact', label: 'ติดต่อ' },
 ];
 
@@ -31,8 +32,8 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 shadow-[0_4px_16px_-12px_rgb(23_64_106/0.35)] backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
-        <Link to="/" className="inline-flex min-h-11 items-center gap-1.5 text-xl font-bold tracking-wide whitespace-nowrap text-brand sm:text-2xl">
-          Hearing <span className="text-brand-ink">Gadget</span>
+        <Link to="/" className="inline-flex min-h-11 shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <img src={logo} alt="Hearing Gadget" width={294} height={169} className="h-12 w-auto sm:h-11" />
         </Link>
 
         <nav aria-label="เมนูหลัก" className="hidden gap-1 text-base md:flex">
