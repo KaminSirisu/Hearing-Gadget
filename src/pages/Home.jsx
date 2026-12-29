@@ -198,7 +198,7 @@ const Home = () => {
   return (
     <div className="bg-white">
       {/* Hero: text on white, real product photo beside it */}
-      <section className="bg-gradient-to-b from-brand-soft to-white">
+      <section className="bg-linear-to-b from-brand-soft to-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-16 lg:pb-20">
           <div>
             <h1 className="text-[2rem] leading-snug font-extrabold text-balance text-brand-ink sm:text-5xl sm:leading-tight">

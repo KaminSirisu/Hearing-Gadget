@@ -3,7 +3,6 @@ import { useFetcher, Link } from 'react-router-dom';
 import { toast } from "react-toastify";
 import { useRef, useEffect, useState } from 'react';
 import { sendContactMessage } from '../services/emailService.js';
-import FeatureBanner from '../components/Products/FeatureBanner.jsx';
 import { line } from '../image.js';
 
 const PHONE_DISPLAY = '085-663-3099';
@@ -216,11 +215,6 @@ const Contact = () => {
           allowFullScreen
           loading="lazy"
         />
-      </div>
-
-      {/* Features Strip: same facts and look as the Products page */}
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        <FeatureBanner />
       </div>
     </div>
   );
