@@ -1,7 +1,7 @@
 import { Phone, Mail, MapPin, Send, Users, BookOpenText, LoaderCircle } from 'lucide-react';
 import { useFetcher, Link } from 'react-router-dom';
 import { toast } from "react-toastify";
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { sendContactMessage } from '../services/emailService.js';
 import FeatureBanner from '../components/Products/FeatureBanner.jsx';
 import { line } from '../image.js';
@@ -30,6 +30,7 @@ const Field = ({ label, Icon, children }) => (
 
 const Contact = () => {
   const formRef = useRef(null);
+  const [messageLength, setMessageLength] = useState(0);
   const fetcher = useFetcher();
   const isSubmitting = fetcher.state !== "idle";
 
@@ -136,7 +137,7 @@ const Contact = () => {
             มีคำถามหรือต้องการความช่วยเหลือ? กรอกแบบฟอร์มด้านล่าง แล้วทางเราจะติดต่อกลับโดยเร็วที่สุด
           </p>
 
-          <fetcher.Form method="POST" ref={formRef} className="space-y-4">
+          <fetcher.Form method="POST" ref={formRef} onReset={() => setMessageLength(0)} className="space-y-4">
             {/* Title */}
             <Field label="ชื่อหัวข้อ" Icon={BookOpenText}>
               <input type="text" name="title" required className={inputClass} />
@@ -158,9 +159,22 @@ const Contact = () => {
             </Field>
 
             {/* Message */}
-            <Field label="ข้อความของคุณ" Icon={Send}>
-              <textarea name="message" rows={4} maxLength={1000} className={`${inputClass} resize-none`} required />
-            </Field>
+            <div>
+              <Field label="ข้อความของคุณ" Icon={Send}>
+                <textarea
+                  name="message"
+                  rows={4}
+                  maxLength={1000}
+                  onChange={(event) => setMessageLength(event.target.value.length)}
+                  aria-describedby="message-count"
+                  className={`${inputClass} resize-none`}
+                  required
+                />
+              </Field>
+              <p id="message-count" className="mt-1 text-right text-base text-slate-600 tabular-nums">
+                {messageLength}/1000 ตัวอักษร
+              </p>
+            </div>
 
             {/* Submit */}
             <button
