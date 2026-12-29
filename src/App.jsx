@@ -16,6 +16,7 @@ import Error from "./pages/Error.jsx";
 import { Bounce, ToastContainer } from "react-toastify";
 import ProductDetail, { loaderProductDetail, ProductDetailError } from "./pages/ProductDetail.jsx";
 import ProductsSkeleton from "./components/Products/ProductsSkeleton.jsx";
+import { Analytics } from "@vercel/analytics/react";
 
 function HydrateFallback() {
   return (
@@ -23,6 +24,11 @@ function HydrateFallback() {
       <p>Loading...</p>
     </div>
   );
+}
+
+// Only customer visits are counted: admin pages (including login) are dropped before sending
+function skipAdminPages(event) {
+  return new URL(event.url).pathname.startsWith("/admin") ? null : event;
 }
 
 function App() {
@@ -126,6 +132,7 @@ function App() {
             transition={Bounce}
       />
       <RouterProvider router={router}/>
+      <Analytics beforeSend={skipAdminPages} />
     </>
     // <Router>
     //     <Routes>
