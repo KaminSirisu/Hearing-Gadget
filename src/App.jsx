@@ -1,6 +1,7 @@
 import Home, { loaderHome } from "./pages/Home.jsx";
 import Products, { loaderProductsPublic } from "./pages/Products.jsx";
-import AboutUs from "./pages/AboutUs.jsx";
+import Article from "./pages/Article.jsx";
+import ArticleDetail, { loaderArticleDetail, ArticleDetailError } from "./pages/ArticleDetail.jsx";
 import Contact, { actionContact } from "./pages/Contact.jsx";
 import AdminLogin from "./pages/AdminLogin.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
@@ -53,8 +54,14 @@ function App() {
           errorElement: <ProductDetailError />
         },
         {
-          path: 'about',
-          element: <AboutUs />
+          path: 'article',
+          element: <Article />
+        },
+        {
+          path: 'article/:id/:slug?',
+          element: <ArticleDetail />,
+          loader: loaderArticleDetail,
+          errorElement: <ArticleDetailError />
         },
         {
           path: 'contact',
@@ -124,7 +131,7 @@ function App() {
     //     <Routes>
     //       <Route path="/" element={<Home />} />
     //       <Route path='/product' element={<Product />} />
-    //       <Route path='/about' element={<AboutUs />} />
+    //       <Route path='/article' element={<Article />} />
     //       <Route path='/contact' element={<Contact />} />
     //       <Route path='/admin/login' element={<AdminLogin />} />
 
