@@ -5,7 +5,7 @@ import { getImageUrl } from "../services/storageService";
 import { formatPrice } from "../utils/formatPrice";
 import { parseDescription } from "../utils/parseDescription";
 import { shopee, lazada } from "../image.js";
-import { Expand, ExternalLink, Info, Store } from "lucide-react";
+import { Expand, ExternalLink } from "lucide-react";
 import ImageLightbox from "../components/Products/ImageLightbox.jsx";
 import ProductDescription from "../components/Products/ProductDescription.jsx";
 
@@ -37,9 +37,8 @@ const ProductDetail = () => {
       {/* React 19 moves this into <head> and removes it when leaving the page.
           The description stays the site one from index.html: React would add a second tag, not replace it. */}
       <title>{pageTitle}</title>
-      {/* Header band in the /products style: pale blue fading to white behind the breadcrumb */}
-      <div className="bg-gradient-to-b from-brand-soft to-white">
-        <nav aria-label="breadcrumb" className="mx-auto max-w-6xl px-5 pt-6 pb-4 text-sm sm:px-6">
+      <div className="mx-auto max-w-6xl px-5 pt-6 sm:px-6">
+        <nav aria-label="breadcrumb" className="text-sm">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li><Link to="/" className={breadcrumbLink}>หน้าแรก</Link></li>
             <li aria-hidden="true" className="text-slate-400">›</li>
@@ -56,7 +55,7 @@ const ProductDetail = () => {
         </nav>
       </div>
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 pt-4 sm:px-6 md:grid-cols-2 md:gap-10">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 pt-6 pb-12 sm:px-6 md:grid-cols-2 md:gap-10">
         {/* Gallery */}
         {/* Phones: thumbnails in a row under the image, scrolling sideways.
             Desktop (md+): a column on the left showing 5 thumbnails plus half of the 6th,
@@ -78,7 +77,7 @@ const ProductDetail = () => {
                       aria-label={`ดูรูปที่ ${index + 1} จาก ${images.length}`}
                       aria-current={isSelected ? 'true' : undefined}
                       className={`block h-16 w-16 overflow-hidden rounded-lg border bg-white ${focusRing}
-                        ${isSelected ? 'border-2 border-brand' : 'border-slate-200 hover:border-slate-400'}
+                        ${isSelected ? 'border-2 border-brand' : 'border-brand-ink/15 hover:border-brand-ink/40'}
                       `}
                     >
                       <img src={getImageUrl(image.image_path)} alt="" className="h-full w-full object-cover" />
@@ -88,7 +87,7 @@ const ProductDetail = () => {
               })}
             </ul>
           )}
-          <div className="flex min-w-0 flex-1 items-center justify-center rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex min-w-0 flex-1 items-center justify-center rounded-lg border border-brand-ink/15 bg-white p-6">
             {selectedImage ? (
               <button
                 type="button"
@@ -102,7 +101,7 @@ const ProductDetail = () => {
                   className="h-80 w-full object-contain sm:h-96"
                 />
                 {/* Tells people the image can be enlarged */}
-                <span className="absolute right-0 bottom-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-ink shadow ring-1 ring-slate-200 transition-colors group-hover:bg-brand-soft group-hover:text-brand" aria-hidden="true">
+                <span className="absolute right-0 bottom-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-ink shadow ring-1 ring-brand-ink/15 transition-colors group-hover:bg-brand-soft group-hover:text-brand" aria-hidden="true">
                   <Expand size={18} />
                 </span>
               </button>
@@ -119,11 +118,10 @@ const ProductDetail = () => {
           />
         </div>
 
-        {/* Info: name in the /products title style, then price */}
+        {/* Info: name, then price */}
         <div>
           <h1 className="text-xl leading-snug font-bold text-balance text-brand-ink sm:text-2xl">{name}</h1>
-          <span aria-hidden="true" className="mt-4 block h-1 w-14 rounded-full bg-accent" />
-          <p className="mt-5 text-2xl font-semibold text-brand-ink tabular-nums">{formatPrice(price)}</p>
+          <p className="mt-4 text-2xl font-semibold text-brand-ink tabular-nums">{formatPrice(price)}</p>
 
           {/* Admin saves an empty string when there's no link: only show the shops that have one */}
           {(shopee_url || lazada_url) && (
@@ -133,7 +131,7 @@ const ProductDetail = () => {
               href={shopee_url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-base font-semibold whitespace-nowrap text-brand-ink transition-colors hover:border-brand ${focusRing}`}
+              className={`inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-brand-ink/25 bg-white px-5 py-2.5 text-base font-semibold whitespace-nowrap text-brand-ink transition-colors hover:border-brand ${focusRing}`}
             >
               <img src={shopee} alt="" className="h-6 w-6 rounded object-contain" /> ซื้อที่ Shopee
               <ExternalLink size={16} aria-hidden="true" strokeWidth={1.75} className="shrink-0" />
@@ -145,7 +143,7 @@ const ProductDetail = () => {
               href={lazada_url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-base font-semibold whitespace-nowrap text-brand-ink transition-colors hover:border-brand ${focusRing}`}
+              className={`inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-brand-ink/25 bg-white px-5 py-2.5 text-base font-semibold whitespace-nowrap text-brand-ink transition-colors hover:border-brand ${focusRing}`}
             >
               <img src={lazada} alt="" className="h-6 w-6 rounded object-contain" /> ซื้อที่ Lazada
               <ExternalLink size={16} aria-hidden="true" strokeWidth={1.75} className="shrink-0" />
@@ -157,19 +155,13 @@ const ProductDetail = () => {
 
           {/* Trust facts true for every product we sell (batteries too), worded as on /products and Home.
               อย. and the 1-year warranty are hearing-aid-only, so they are left out until categories can say which is which. */}
-          <div className="mt-8 space-y-4 border-t border-slate-200 pt-6">
-            <p className="flex items-center gap-3 text-sm">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-soft">
-                <Store size={20} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block font-bold text-brand-ink">มีหน้าร้านจริง</span>
-                ซอยนวมินทร์ 143 กรุงเทพฯ
-              </span>
+          <div className="mt-8 space-y-4">
+            <p className="text-sm">
+              <span className="block font-bold text-brand-ink">มีหน้าร้านจริง</span>
+              ซอยนวมินทร์ 143 กรุงเทพฯ
             </p>
             {/* Old-store disclaimer that PRODUCT.md says must stay, same sentence as Home */}
-            <p className="flex items-start gap-2 text-sm leading-relaxed text-slate-600">
-              <Info size={18} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <p className="text-sm leading-relaxed">
               ข้อมูลบนเว็บไซต์เป็นคำแนะนำเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์ การเลือกและปรับเครื่องช่วยฟังควรได้รับคำแนะนำจากแพทย์หรือนักแก้ไขการได้ยิน
             </p>
           </div>
@@ -178,9 +170,11 @@ const ProductDetail = () => {
 
       {/* The admin types plain text; parseDescription finds its headings and lists so it doesn't render as one block */}
       {description && (
-        <section aria-labelledby="description-title" className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-6">
-          <h2 id="description-title" className="text-lg font-bold text-brand-ink">รายละเอียดสินค้า</h2>
-          <ProductDescription blocks={parseDescription(description)} />
+        <section aria-labelledby="description-title" className="mx-auto max-w-6xl px-5 pb-16 sm:px-6">
+          <div className="border-t border-brand-ink/15 pt-8">
+            <h2 id="description-title" className="text-lg font-bold text-brand-ink">รายละเอียดสินค้า</h2>
+            <ProductDescription blocks={parseDescription(description)} />
+          </div>
         </section>
       )}
     </div>
@@ -202,7 +196,7 @@ export const ProductDetailError = () => {
   const isNotFound = isRouteErrorResponse(error) && error.status === 404;
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-20 text-center sm:px-6">
+    <section className="mx-auto max-w-6xl px-5 py-20 sm:px-6">
       <h1 className="text-2xl font-bold text-brand-ink">
         {isNotFound ? 'ไม่พบสินค้านี้' : 'โหลดข้อมูลสินค้าไม่สำเร็จ'}
       </h1>
