@@ -17,7 +17,7 @@ const ProductToolbar = ({ from, to, total, sortOptions, sortValue, onSortChange 
                     id="product-sort"
                     value={sortValue}
                     onChange={(e) => onSortChange(e.target.value)}
-                    className="min-h-11 rounded-full border border-slate-300 bg-white px-4 py-2 text-base text-brand-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    className="min-h-11 rounded-full border border-brand-ink/25 bg-white px-4 py-2 text-base text-brand-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 >
                     {sortOptions.map((option) => (
                         <option key={option.value} value={option.value}>{option.label}</option>

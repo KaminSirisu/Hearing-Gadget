@@ -10,7 +10,7 @@ const ProductCard = ({ product }) => {
     return (
         // The original card: light weights, centred price, shadow only on hover.
         // Kept on top of it: smaller padding on 2-column phones, lazy images, a keyboard focus outline.
-        <div className="flex h-full flex-col rounded-lg bg-white p-3 transition-all duration-300 hover:shadow-lg sm:p-5 min-[72rem]:p-4">
+        <div className="flex h-full flex-col rounded-lg bg-white p-3 transition-shadow duration-300 motion-reduce:transition-none hover:shadow-lg sm:p-5 min-[72rem]:p-4">
             <Link
                 to={`/products/${product.slug}`}
                 className="flex h-full flex-col rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"

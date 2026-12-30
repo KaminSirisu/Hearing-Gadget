@@ -120,7 +120,7 @@ const Products = () => {
   return (
     <div className="min-h-screen bg-white">
       <HeroBanner />
-      <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 lg:grid lg:grid-cols-[17.5rem_1fr] lg:gap-8">
+      <div className="mx-auto max-w-6xl px-5 pt-5 pb-16 sm:px-6 lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-8 lg:pt-8">
         <FilterSidebar
           categories={categories}
           selectedCategoryIds={selectedCategoryIds}

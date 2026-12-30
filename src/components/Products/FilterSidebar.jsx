@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
 // Greyed out (but still readable for older eyes) while there is nothing new to apply
 const applyButton = `w-full min-h-11 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors enabled:hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600 ${focusRing}`;
-const priceInput = 'w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-base text-brand-ink tabular-nums placeholder:text-slate-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
+const priceInput = 'w-full min-w-0 rounded-lg border border-brand-ink/25 px-3 py-2 text-base text-brand-ink tabular-nums placeholder:text-slate-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
 
 const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, priceRange, onPriceRangeChange, onClearAll, onApply, hasPendingChanges, activeFilterCount }) => {
     // Phones only: the panel is folded behind a button so products show first. Desktop always shows it.
@@ -24,10 +24,9 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                 onClick={() => setIsOpen((open) => !open)}
                 aria-expanded={isOpen}
                 aria-controls="product-filters"
-                className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-brand-ink lg:hidden ${focusRing}`}
+                className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-full border border-brand-ink/25 bg-white px-5 py-3 text-sm font-semibold text-brand-ink lg:hidden ${focusRing}`}
             >
                 <span className="flex items-center gap-2.5">
-                    <SlidersHorizontal size={20} strokeWidth={1.75} className="text-brand" aria-hidden="true" />
                     ตัวกรองสินค้า
                     {/* While the panel is folded, this is the only sign that filters are on */}
                     {activeFilterCount > 0 && (
@@ -44,21 +43,20 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
 
             <div
                 id="product-filters"
-                className={`${isOpen ? 'block' : 'hidden'} mt-3 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white lg:mt-0 lg:block`}
+                className={`${isOpen ? 'block' : 'hidden'} mt-3 divide-y divide-brand-ink/10 border-y border-brand-ink/25 lg:mt-0 lg:block`}
             >
-                <div className="flex items-center justify-between px-5 py-4">
+                <div className="flex items-center justify-between py-3">
                     <h2 className="text-base font-bold whitespace-nowrap text-brand-ink">ตัวกรองสินค้า</h2>
                     <button
                         type="button"
                         onClick={onClearAll}
-                        className={`flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold whitespace-nowrap text-brand hover:text-brand-hover ${focusRing}`}
+                        className={`flex min-h-11 items-center gap-1.5 text-sm font-semibold whitespace-nowrap text-brand underline underline-offset-4 hover:text-brand-hover ${focusRing}`}
                     >
-                        <RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />
                         ล้างทั้งหมด
                     </button>
                 </div>
 
-                <fieldset className="space-y-4 px-5 py-5">
+                <fieldset className="space-y-4 py-5">
                     <legend className="float-left mb-1 w-full font-bold text-brand-ink">หมวดหมู่</legend>
                     <ul className="clear-both space-y-1">
                         {categories.map((category) => (
@@ -80,7 +78,7 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                     </ul>
                 </fieldset>
 
-                <fieldset className="space-y-4 px-5 py-5">
+                <fieldset className="space-y-4 py-5">
                     <legend className="float-left mb-1 w-full font-bold text-brand-ink">ช่วงราคา (บาท)</legend>
                     <div className="clear-both flex items-center gap-2">
                         <input
@@ -108,7 +106,7 @@ const FilterSidebar = ({ categories, selectedCategoryIds, onToggleCategory, pric
                 </fieldset>
 
                 {/* One button applies categories and price together, so nothing changes until the user means it */}
-                <div className="px-5 py-5">
+                <div className="py-5">
                     <button type="button" onClick={applyAndClose} disabled={!hasPendingChanges} className={applyButton}>
                         แสดงผล
                     </button>
