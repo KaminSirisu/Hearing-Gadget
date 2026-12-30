@@ -19,7 +19,7 @@ const ArticleBody = ({ blocks }) => {
             return <img key={i} src={block.src} alt={block.alt} className="mx-auto max-h-80 w-auto max-w-full" />;
           case 'band':
             return (
-              <div key={i} className="rounded-2xl bg-brand-soft p-5 sm:p-6">
+              <div key={i} className="rounded-lg bg-brand-soft p-5 sm:p-6">
                 <h3 className="font-bold text-brand-ink">{block.heading}</h3>
                 <p className="mt-2">{block.text}</p>
               </div>
@@ -28,7 +28,7 @@ const ArticleBody = ({ blocks }) => {
             return (
               <ul key={i} aria-label="สีสติ๊กเกอร์ตามเบอร์ถ่าน" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {block.items.map((battery) => (
-                  <li key={battery.size} className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 leading-snug">
+                  <li key={battery.size} className="flex items-center gap-3 rounded-lg border border-brand-ink/15 p-3 leading-snug">
                     <span aria-hidden="true" className={`h-8 w-8 shrink-0 rounded-full ${swatches[battery.color]}`} />
                     <span>
                       <span className="block font-bold text-brand-ink tabular-nums">{battery.size}</span>
@@ -40,7 +40,7 @@ const ArticleBody = ({ blocks }) => {
             );
           default:
             // apart: a closing point that is not part of the section above it
-            return <p key={i} className={block.apart ? 'border-t border-slate-200 pt-8' : undefined}>{block.text}</p>;
+            return <p key={i} className={block.apart ? 'pt-8' : undefined}>{block.text}</p>;
         }
       })}
     </div>

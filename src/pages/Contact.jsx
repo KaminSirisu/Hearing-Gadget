@@ -14,14 +14,14 @@ const LINE_HREF = 'https://line.me/R/ti/p/@pkq8904c';
 
 const inputClass = 'min-w-0 flex-1 bg-transparent text-base text-brand-ink outline-none';
 const contactLinkClass =
-  'inline-flex min-h-11 items-center rounded font-semibold text-base text-brand break-all hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+  'inline-flex min-h-11 items-center rounded font-semibold text-brand break-all hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
 
 // The whole box is the <label>, so tapping anywhere inside it focuses the field.
 const Field = ({ label, Icon, children }) => (
   <label className="block">
     <span className="mb-1.5 block text-base font-semibold text-brand-ink">{label}</span>
-    <span className="flex items-start gap-3 rounded-lg border border-slate-400 px-4 py-2 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand">
-      <Icon size={16} aria-hidden="true" className="mt-1 shrink-0 text-brand" />
+    <span className="flex items-start gap-3 rounded-lg border border-brand-ink/50 px-4 py-2 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand">
+      <Icon size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
       {children}
     </span>
   </label>
@@ -46,37 +46,32 @@ const Contact = () => {
           Home&nbsp;{'>'}
         </Link> <span className="font-medium">Contact</span>
       </p> */}
-      <header className="bg-linear-to-b from-brand-soft to-white px-6 pt-10 pb-2 text-center">
-        <h1 className="text-3xl leading-snug font-bold text-balance text-brand sm:text-4xl">เราพร้อมช่วยเหลือคุณ</h1>
-        <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-14 rounded-full bg-accent" />
+      <header className="mx-auto max-w-6xl px-5 pt-8 sm:px-6 lg:pt-12">
+        <h1 className="text-[2rem] leading-snug font-extrabold text-balance text-brand-ink">เราพร้อมช่วยเหลือคุณ</h1>
       </header>
 
       {/* Hero Contact Section */}
-      <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 pt-8 pb-12 grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Get in Touch: first on phones, since most people call or use LINE */}
         <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-[0_16px_40px_-24px_rgb(23_64_106/0.35)]">
-          <h2 className="text-2xl font-bold text-brand-ink mb-8">ช่องทางการติดต่อ</h2>
+          <h2 className="text-2xl font-bold text-brand-ink mb-6">ช่องทางการติดต่อ</h2>
 
           <div className="space-y-6">
             {/* Phone */}
-            <div className="flex items-start gap-4 pb-6 border-b border-slate-200">
-              <div className="bg-accent-soft rounded-full p-3 shrink-0">
-                <Phone size={18} className="text-accent" aria-hidden="true" />
-              </div>
+            <div className="flex items-start gap-3">
+              <Phone size={24} aria-hidden="true" className="mt-1 w-10 shrink-0 text-accent" />
               <div>
-                <p className="text-base font-semibold text-slate-600 mb-1">โทรศัพท์</p>
-                <a href={PHONE_HREF} className={contactLinkClass}>{PHONE_DISPLAY}</a>
-                <p className="text-base text-slate-600 mt-0.5">จันทร์ - เสาร์ 9:00 - 16:30 น.</p>
+                <p className="text-base font-semibold text-body mb-1">โทรศัพท์</p>
+                <a href={PHONE_HREF} className={`${contactLinkClass} text-3xl`}>{PHONE_DISPLAY}</a>
+                <p className="text-base text-body mt-0.5">จันทร์ - เสาร์ 9:00 - 16:30 น.</p>
               </div>
             </div>
 
             {/* LINE */}
-            <div className="flex items-start gap-4 pb-6 border-b border-slate-200">
-              <img src={line} alt="" className="h-10.5 w-10.5 shrink-0" />
+            <div className="flex items-start gap-3">
+              <img src={line} alt="" className="mt-1 h-10 w-10 shrink-0" />
               <div>
-                <p className="text-base font-semibold text-slate-600 mb-1">LINE</p>
+                <p className="text-base font-semibold text-body mb-1">LINE</p>
                 <a href={LINE_HREF} target="_blank" rel="noopener noreferrer" className={contactLinkClass}>
                   {LINE_ID}
                   <span className="sr-only">(เปิดในแอป LINE)</span>
@@ -85,26 +80,22 @@ const Contact = () => {
             </div>
 
             {/* Email */}
-            <div className="flex items-start gap-4 pb-6 border-b border-slate-200">
-              <div className="bg-accent-soft rounded-full p-3 shrink-0">
-                <Mail size={18} className="text-accent" aria-hidden="true" />
-              </div>
+            <div className="flex items-start gap-3">
+              <Mail size={24} aria-hidden="true" className="mt-1 w-10 shrink-0 text-accent" />
               <div>
-                <p className="text-base font-semibold text-slate-600 mb-1">อีเมล</p>
+                <p className="text-base font-semibold text-body mb-1">อีเมล</p>
                 <a href={`mailto:${EMAIL}`} className={contactLinkClass}>{EMAIL}</a>
               </div>
             </div>
 
             {/* Location */}
-            <div className="flex items-start gap-4">
-              <div className="bg-accent-soft rounded-full p-3 shrink-0">
-                <MapPin size={18} className="text-accent" aria-hidden="true" />
-              </div>
+            <div className="flex items-start gap-3">
+              <MapPin size={24} aria-hidden="true" className="mt-1 w-10 shrink-0 text-accent" />
               <div>
-                <p className="text-base font-semibold text-slate-600 mb-1">ที่ตั้ง</p>
+                <p className="text-base font-semibold text-body mb-1">ที่ตั้ง</p>
                 <p className="font-semibold text-base">48/175 ซอยนวมินทร์ 143 ถนนนวมินทร์ แขวงนวลจันทร์ เขตบึงกุ่ม กรุงเทพมหานคร</p>
-                <p className="text-base text-slate-600 mt-0.5">เข้าเยี่ยมชมได้โดยนัดหมายล่วงหน้า</p>
-                <p className="text-base text-slate-600 mt-0.5">เข้าซอย 250 เมตร อยู่ซ้ายมือ</p>
+                <p className="text-base text-body mt-0.5">เข้าเยี่ยมชมได้โดยนัดหมายล่วงหน้า</p>
+                <p className="text-base text-body mt-0.5">เข้าซอย 250 เมตร อยู่ซ้ายมือ</p>
                 <a href={MAP_HREF} target="_blank" rel="noopener noreferrer" className={contactLinkClass}>
                   เปิดใน Google Maps
                   <span className="sr-only">(เปิดในแท็บใหม่)</span>
@@ -120,7 +111,7 @@ const Contact = () => {
               {[Facebook, Instagram, Youtube, Linkedin].map((Icon, i) => (
                 <button
                   key={i}
-                  className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-blue-400 hover:text-blue-600 text-slate-600 transition-colors"
+                  className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center hover:border-blue-400 hover:text-blue-600 text-body transition-colors"
                 >
                   <Icon size={16} />
                 </button>
@@ -170,7 +161,7 @@ const Contact = () => {
                   required
                 />
               </Field>
-              <p id="message-count" className="mt-1 text-right text-base text-slate-600 tabular-nums">
+              <p id="message-count" className="mt-1 text-right text-base text-body tabular-nums">
                 {messageLength}/1000 ตัวอักษร
               </p>
             </div>
@@ -206,7 +197,8 @@ const Contact = () => {
       </div>
 
       {/* Map Section */}
-      <div className="relative h-96 bg-brand-soft overflow-hidden">
+      <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-6">
+        <div className="h-96 overflow-hidden rounded-lg bg-brand-soft">
         <iframe
           title="แผนที่ร้าน Hearing Gadget"
           src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7748.530014365462!2d100.6527254!3d13.8231192!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x311d62f9dbfd3631%3A0x482c5f0c447e3fa4!2sHearing%20Gadget!5e0!3m2!1sen!2sth!4v1781896354991!5m2!1sen!2sth"
@@ -215,6 +207,7 @@ const Contact = () => {
           allowFullScreen
           loading="lazy"
         />
+        </div>
       </div>
     </div>
   );

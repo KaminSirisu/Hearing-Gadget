@@ -1,12 +1,11 @@
-// Page header in Home's style: pale blue fade, blue title, short green rule.
+// Page header in Home's style: plain white, left-aligned title, closed by a thin rule.
 // Title and product list use the old hearinggadget.com store's own words ("สินค้าทั้งหมด", its shop tagline).
 const HeroBanner = () => {
   return (
-    <section className="bg-gradient-to-b from-brand-soft to-white">
-      <div className="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-6 lg:pt-14 lg:pb-10">
+    <section className="mx-auto max-w-6xl px-5 pt-8 sm:px-6 lg:pt-12">
+      <div className="border-b border-brand-ink/15 pb-6">
         <h1 className="text-[2rem] leading-snug font-extrabold text-brand-ink">สินค้าทั้งหมด</h1>
-        <span aria-hidden="true" className="mt-4 block h-1 w-14 rounded-full bg-accent" />
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-pretty">
           เครื่องช่วยฟัง Signia และ Akera ถ่านเครื่องช่วยฟัง ท่อนำเสียง จุกยาง และอุปกรณ์อื่น ๆ
         </p>
         <p className="mt-2 text-sm">

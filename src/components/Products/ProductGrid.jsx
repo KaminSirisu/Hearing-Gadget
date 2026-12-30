@@ -1,12 +1,10 @@
-import { SearchX } from "lucide-react";
 import ProductCard from "./ProductCard.jsx";
 
 const ProductGrid = ({ products, onClearAll }) => {
     if (products.length === 0) {
         return (
-            <div className="flex flex-col items-center rounded-3xl bg-brand-soft px-6 py-14 text-center">
-                <SearchX size={40} strokeWidth={1.75} className="text-brand" aria-hidden="true" />
-                <h2 className="mt-4 text-lg font-bold text-brand-ink">ไม่พบสินค้าที่ตรงกับตัวกรอง</h2>
+            <div className="border-y border-brand-ink/15 py-10">
+                <h2 className="text-lg font-bold text-brand-ink">ไม่พบสินค้าที่ตรงกับตัวกรอง</h2>
                 <p className="mt-2 text-sm">ลองเลือกหมวดหมู่อื่น หรือเปลี่ยนช่วงราคา</p>
                 <button
                     type="button"
