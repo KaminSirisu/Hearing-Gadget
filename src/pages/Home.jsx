@@ -157,14 +157,19 @@ const Home = () => {
           </div>
           <p className="mt-4 text-base">เปิดทำการ {HOURS}</p>
 
-          {/* Returning customers get one tap to their section, without scrolling past the sales content */}
-          <p className="mt-6 border-t border-brand-ink/15 pt-5 text-base">
-            ใช้เครื่องช่วยฟังอยู่แล้ว?{' '}
-            {/* Link, not <a>: React Router's ScrollRestoration only handles the hash for its own navigations */}
-            <Link to="#returning" className={`text-brand ${textLink}`}>
-              สั่งถ่านหรือส่งซ่อม
-            </Link>
-          </p>
+          {/* Returning customers get one tap to what they came for, without scrolling past the sales content */}
+          <div className="mt-6 border-t border-brand-ink/15 pt-5">
+            <p className="text-base">ใช้เครื่องช่วยฟังอยู่แล้ว?</p>
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+              {/* Link, not <a>: React Router's ScrollRestoration only handles the hash for its own navigations */}
+              <Link to="#supplies" className={`${outlinePill} min-h-11 px-5 py-2.5 text-base`}>
+                ถ่านและอุปกรณ์
+              </Link>
+              <Link to="#returning" className={`${outlinePill} min-h-11 px-5 py-2.5 text-base`}>
+                ส่งซ่อมเครื่อง
+              </Link>
+            </div>
+          </div>
         </div>
 
         <img
@@ -243,7 +248,10 @@ const Home = () => {
           {/* Shared by all 3 models, said once */}
           <p className="mt-4 text-lg text-brand-ink">
             <strong className="font-bold">ทุกรุ่นเหมาะกับ</strong>{' '}
-            <span className="whitespace-nowrap">หูตึงเล็กน้อย &gt; ปานกลาง &gt; มาก</span>
+            <span className="whitespace-nowrap">หูตึงระดับเล็กน้อยจนถึงมาก</span>
+          </p>
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-pretty">
+            “ช่วง” คือจำนวนย่านเสียงที่ปรับแยกกันได้ ยิ่งมีหลายช่วง ยิ่งปรับเสียงได้ละเอียดขึ้น
           </p>
 
           <ul className="mt-10 grid gap-y-12 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-0">
@@ -268,19 +276,18 @@ const Home = () => {
                       {p.name}
                     </Link>
                   </h3>
-                  <p className="mt-1 font-semibold text-brand-hover">{p.tag}</p>
+                  <p className="mt-1 text-xl font-semibold text-brand-hover">{p.tag}</p>
                 </div>
                 <p className="mt-5 border-t border-brand-ink/10 pt-4 text-base">
-                  ระบบดิจิทัล แยกปรับเสียง
-                  <span className="block text-4xl font-bold text-brand-ink tabular-nums">{p.bands} ช่วง</span>
+                  ระบบดิจิทัล แยกปรับเสียง <strong className="font-bold text-brand-ink tabular-nums">{p.bands} ช่วง</strong>
                 </p>
-                <ul className="mt-4 space-y-2 text-base leading-relaxed">
+                <ul className="mt-2 space-y-2 text-base leading-relaxed">
                   {p.features.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
                 <div className="mt-5 border-t border-brand-ink/10 pt-4">
-                  <p className="text-base">ราคา</p>
+                  <p className="text-base">ราคาต่อ 1 ข้าง</p>
                   {/* Page shows right away; only the price waits for the database */}
                   <Suspense
                     fallback={
@@ -294,26 +301,24 @@ const Home = () => {
             ))}
           </ul>
 
-          <p className="mt-10">
-            {/* "รุ่นอื่น": the 3 models above have their own links, this one leads to the rest of the store */}
-            <Link to="/products" className={`${outlinePill} px-7 py-3 text-lg max-sm:w-full max-sm:whitespace-normal`}>
-              ดูเครื่องช่วยฟังรุ่นอื่นและอุปกรณ์
-            </Link>
-          </p>
+          {/* The price is where doubt peaks, so the way to ask sits right under the cards */}
+          <div className="mt-10 border-t border-brand-ink/25 pt-6">
+            <p className="text-xl font-bold text-brand-ink">ไม่แน่ใจว่ารุ่นไหนเหมาะกับคุณ?</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <LineButton label="ถามช่างทาง LINE" />
+              {/* "รุ่นอื่น": the 3 models above have their own links, this one leads to the rest of the store */}
+              <Link to="/products" className={`${outlinePill} px-7 py-3 text-lg max-sm:whitespace-normal`}>
+                ดูเครื่องช่วยฟังรุ่นอื่นและอุปกรณ์
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Returning customers: the real repair bench is the picture */}
       <section id="returning" aria-labelledby="returning-title" className="scroll-mt-20 bg-brand-ink py-20 text-white sm:py-24 [&_a]:focus-visible:outline-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
-          <img
-            src={repairBench}
-            alt="โต๊ะซ่อมของร้าน มีกล้องจุลทรรศน์ เครื่องมือวัดไฟฟ้า และหัวแร้งบัดกรี"
-            width="1200"
-            height="1098"
-            loading="lazy"
-            className="w-full rounded-lg"
-          />
+          {/* Text comes first so a phone lands on the heading and actions; the photo moves left on wide screens */}
           <div>
             <p className="text-lg">ใช้เครื่องช่วยฟังอยู่แล้ว?</p>
             <h2 id="returning-title" className={`mt-1 ${heading}`}>
@@ -326,7 +331,7 @@ const Home = () => {
             <p className="mt-6 text-base">แจ้งรุ่นและอาการทาง LINE หรือนำมาที่ร้าน</p>
             <LineButton label="แจ้งซ่อมทาง LINE" className="mt-3 max-sm:w-full" />
 
-            <div className="mt-10 border-t border-white/25 pt-6">
+            <div id="supplies" className="mt-10 scroll-mt-24 border-t border-white/25 pt-6">
               <h3 className="text-xl font-bold">ถ่านและอุปกรณ์</h3>
               <p className="mt-1 text-base">ถ่าน ท่อ จุกหูฟัง และชุดทำความสะอาด</p>
               <div className="mt-4 grid gap-3 sm:flex">
@@ -347,6 +352,14 @@ const Home = () => {
               </div>
             </div>
           </div>
+          <img
+            src={repairBench}
+            alt="โต๊ะซ่อมของร้าน มีกล้องจุลทรรศน์ เครื่องมือวัดไฟฟ้า และหัวแร้งบัดกรี"
+            width="1200"
+            height="1098"
+            loading="lazy"
+            className="w-full rounded-lg lg:order-first"
+          />
         </div>
       </section>
 
