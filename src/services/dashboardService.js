@@ -44,18 +44,22 @@ export async function getRecentProducts() {
     return data;
 }
 
-export async function getWebsiteVisitorStats() {
-    // TODO: replace with real PostHog query in V2
-    return {
-        count: null,
-        percentChange: null
-    };
-}
+// Visitor numbers come from our own /api/analytics function, which holds the Vercel token.
+// It only exists on Vercel, so under "npm run dev" this returns the empty values.
+export async function getVisitorAnalytics() {
+    try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const response = await fetch('/api/analytics', {
+            headers: { Authorization: `Bearer ${session?.access_token}` }
+        });
+        if (!response.ok) throw new Error(`Analytics API ${response.status}`);
 
-export async function getVisitorTrend(days = 7) {
-    // TODO: replace with real PostHog query in V2
-    return {
-        trend: []
+        const { count, trend } = await response.json();
+        return { analytics: { count }, visitorTrend: { trend } };
+    } catch (error) {
+        // Visitor numbers are optional: a failure must not take down the whole dashboard
+        console.error('Could not load visitor analytics:', error);
+        return { analytics: { count: null }, visitorTrend: { trend: [] } };
     }
 }
 
@@ -84,15 +88,13 @@ export async function getDashboardData() {
     const [
         productStats,
         categoryStats,
-        analytics,
-        visitorTrend,
+        visitorData,
         checklistData,
         recentProducts,
     ] = await Promise.all([
         getProductStats(),
         getCategoryStats(),
-        getWebsiteVisitorStats(),
-        getVisitorTrend(),
+        getVisitorAnalytics(),
         getWebsiteChecklist(),
         getRecentProducts()
     ])
@@ -102,8 +104,8 @@ export async function getDashboardData() {
             ...productStats,
             ...categoryStats
         },
-        analytics,
-        visitorTrend,
+        analytics: visitorData.analytics,
+        visitorTrend: visitorData.visitorTrend,
         checklist: checklistData,
         websiteStatus: calculateSetupProgress(checklistData),
         recentProducts

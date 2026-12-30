@@ -21,7 +21,7 @@ const StatCards = ({ data }) => {
             icon: <Users size={25} />,
             label: 'Website Visitors',
             value: data.analytics?.count ?? "-",
-            subtext: "Total visitors to your website",
+            subtext: "Visitors in the last 7 days",
             color: "bg-blue-100 text-blue-500"
         }
     ]
