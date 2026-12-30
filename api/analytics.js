@@ -28,8 +28,13 @@ export async function GET(request) {
 
         // 3. "count" gives unique visitors for the whole week, "aggregate" gives one row per day.
         // Adding up the daily rows would count a returning visitor more than once.
+        // The total asks up to the start of tomorrow: with "until: now" it returned 0 on a day that had
+        // visitors, most likely because Vercel rounds the end of the range down and drops today.
+        const countParams = new URLSearchParams(params);
+        countParams.set('until', String(firstDay + DAYS * DAY_MS));
+
         const [total, daily] = await Promise.all([
-            queryVercel(`count?${params}`),
+            queryVercel(`count?${countParams}`),
             queryVercel(`aggregate?${params}&by=day`),
         ]);
 
