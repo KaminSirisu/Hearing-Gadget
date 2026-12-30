@@ -14,9 +14,11 @@ import productBanner from "./assets/Product-Banner.jpg";
 import heroDevices from "./assets/photos/hero-devices.jpg";
 import signiaFast from "./assets/photos/signia-fast.jpg";
 import signiaFun from "./assets/photos/signia-fun.jpg";
-import signiaRun from "./assets/photos/signia-run.jpg";
+import signiaRun from "./assets/photos/signia-run.png";
 import siemensPocket from "./assets/photos/siemens-pocket.jpg";
 import shopWaitingArea from "./assets/photos/shop-waiting-area.jpg";
+import repairBench from "./assets/photos/repair-bench.jpg";
+import signiaDisplay from "./assets/photos/signia-display.jpg";
 
 
 export {
@@ -38,5 +40,7 @@ export {
     signiaFun,
     signiaRun,
     siemensPocket,
-    shopWaitingArea
+    shopWaitingArea,
+    repairBench,
+    signiaDisplay
 }
